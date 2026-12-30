@@ -6,19 +6,19 @@ The first file a new session reads. Keep it short, and replace old entries.
 
 | | |
 | --- | --- |
-| Current phase | 0, all tasks done. Waiting for the owner's decision on the exit gate |
-| Branch | `phase-0-foundations`, pushed. Not merged, not tagged |
+| Current phase | 1, planning |
+| Branch | `phase-1-live-proof` |
 | Updated | 30 December 2026 |
-| Last passing checks | At `9e3fcd9`: `npm ci`, `npm run verify` (124 tests), `verify-vendor.mjs`, `check-docs.mjs` and `npm audit` (0 found) on a clean clone on Windows. `npm run verify` also on Linux, in GitHub Actions |
+| Last passing checks | At `6081c59`, the merge of Phase 0: `npm ci` and `npm run verify` (124 tests) on Windows, and `npm run verify` on Linux in GitHub Actions |
 | Failing | Nothing |
-| Next action | Owner: run a clean clone, read `packages/contracts/test/validate.test.ts`, decide the gate. Then merge, tag `phase-0`, and run the Phase 1 prompt |
+| Next action | Agree the Phase 1 plan, then build it task by task |
 
 ## Phases
 
 | Phase | Status | Exit gate passed on | Tag |
 | --- | --- | --- | --- |
-| 0 Foundations and contracts | In progress | | |
-| 1 Live two-site proof | Not started | | |
+| 0 Foundations and contracts | Passed | 30 December 2026 | `phase-0` |
+| 1 Live two-site proof | In progress | | |
 | 2 Verification core and vault | Not started | | |
 | 3 Desks and kit | Not started | | |
 | 4 Case controller | Not started | | |
