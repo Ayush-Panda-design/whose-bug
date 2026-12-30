@@ -3,6 +3,8 @@
   "references": [
     { "path": "packages/contracts" },
     { "path": "packages/contracts/test" },
+    { "path": "packages/engine" },
+    { "path": "packages/engine/test" },
     { "path": "sites/main" },
     { "path": "sites/main/test" },
     { "path": "sites/gatelane" },

@@ -1,12 +1,10 @@
 /**
  * Actions and vault messages. Shapes are from docs/API_CONTRACTS.md, sections 1, 6 and 7.
- *
- * The engine defines its own result, reason, next-step and key-form codes in Phase 2.
- * This package imports nothing, so those types arrive here as parameters.
  */
 import type { Source } from "./card.js";
+import type { CaseResult, CaseState, KeyForm, NextStepCode, ReasonCode, Verdict, VerdictKind } from "./result.js";
 import type { Statement } from "./statement.js";
-import type { Role } from "./vocabulary.js";
+import type { Role, SchemeName } from "./vocabulary.js";
 
 /* ---- Desk actions, section 1 ---- */
 
@@ -62,25 +60,16 @@ export interface SuggestSettingsReply {
   readonly accepted: number;
 }
 
-/** The code lists that the engine owns. */
-export interface ResultCodes {
-  readonly state: string;
-  readonly verdict: string;
-  readonly kind: string;
-  readonly reason: string;
-  readonly nextStep: string;
-}
-
-export interface ChecksSummary<Codes extends ResultCodes> {
-  readonly state: Codes["state"];
-  readonly verdict: Codes["verdict"] | null;
-  readonly kind: Codes["kind"] | null;
+export interface ChecksSummary {
+  readonly state: CaseState;
+  readonly verdict: Verdict | null;
+  readonly kind: VerdictKind | null;
   readonly component: string | null;
-  readonly reasons: readonly Codes["reason"][];
-  readonly nextStep: Codes["nextStep"] | null;
+  readonly reasons: readonly ReasonCode[];
+  readonly nextStep: NextStepCode | null;
 }
 
-export type RunChecksReply<Codes extends ResultCodes> = ChecksSummary<Codes> | { readonly state: "waiting-for-settings" };
+export type RunChecksReply = ChecksSummary | { readonly state: "waiting-for-settings" };
 
 /* ---- Vault messages, section 7 ---- */
 
@@ -108,9 +97,9 @@ export interface LoadRequest {
   readonly captures: readonly Capture[];
 }
 
-export interface LoadReply<KeyForm extends string> {
+export interface LoadReply {
   readonly lengths: { readonly received: number; readonly senderCopy: number | null; readonly captures: readonly number[] };
-  readonly scheme: string | null;
+  readonly scheme: SchemeName | null;
   readonly keyForms: readonly KeyForm[];
 }
 
@@ -123,6 +112,8 @@ export interface RunRequest {
   /** The visitor's statement. It can lower a verdict, never raise one. */
   readonly chainComplete: "yes" | "no" | "unsure";
   readonly toleranceSeconds: number;
+  /** How the application checks signatures, if the visitor knows. */
+  readonly applicationUses: KeyForm | null;
 }
 
 export interface WindowRequest {
@@ -140,22 +131,26 @@ export interface ScanRequest {
 }
 
 /** Every message, with what goes in and what comes out. No reply holds a secret, a key or a whole body. */
-export interface VaultContract<Result, KeyForm extends string> {
-  readonly load: { readonly request: LoadRequest; readonly reply: LoadReply<KeyForm> };
-  readonly run: { readonly request: RunRequest; readonly reply: Result };
+export interface VaultContract {
+  readonly load: { readonly request: LoadRequest; readonly reply: LoadReply };
+  readonly run: { readonly request: RunRequest; readonly reply: CaseResult };
   readonly window: { readonly request: WindowRequest; readonly reply: Uint8Array };
   readonly scan: { readonly request: ScanRequest; readonly reply: { readonly found: boolean } };
   readonly clear: { readonly request: object; readonly reply: null };
 }
 
-export type VaultMessageType = keyof VaultContract<unknown, string>;
+export type VaultMessageType = keyof VaultContract;
 
 /** What the page posts to the worker. The reply carries the same `id`. */
 export type VaultRequest = {
-  [Type in VaultMessageType]: { readonly id: number; readonly type: Type } & VaultContract<unknown, string>[Type]["request"];
+  [Type in VaultMessageType]: { readonly id: number; readonly type: Type } & VaultContract[Type]["request"];
 }[VaultMessageType];
 
+/** Why the worker, or the page's side of it, gave no answer. */
+export const VAULT_CODES = ["unknown-message", "unknown-case", "bad-request", "out-of-range", "vault-failed", "cleared"] as const;
+export type VaultCode = (typeof VAULT_CODES)[number];
+
 /** What the worker posts back, once for each request. */
-export type VaultReply<Value, Code extends string> =
+export type VaultReply<Value> =
   | { readonly id: number; readonly ok: true; readonly value: Value }
-  | { readonly id: number; readonly ok: false; readonly code: Code };
+  | { readonly id: number; readonly ok: false; readonly code: VaultCode };

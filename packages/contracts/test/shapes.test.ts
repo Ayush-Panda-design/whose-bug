@@ -47,7 +47,7 @@ test("the vault takes exactly the documented messages, and evidence only in load
 });
 
 test("replies carry an ID, and a value or a code", () => {
-  type Scan = VaultReply<VaultContract<never, never>["scan"]["reply"], "unknown-message">;
+  type Scan = VaultReply<VaultContract["scan"]["reply"]>;
   const good: Scan = { id: 1, ok: true, value: { found: false } };
   const bad: Scan = { id: 1, ok: false, code: "unknown-message" };
   // @ts-expect-error A failed reply has no value, so nothing can leak through one.
@@ -56,10 +56,9 @@ test("replies carry an ID, and a value or a code", () => {
 });
 
 test("run_checks can answer before the settings are confirmed", () => {
-  interface Codes { state: "done"; verdict: "a"; kind: "b"; reason: "c"; nextStep: "d" }
-  const replies: RunChecksReply<Codes>[] = [
+  const replies: RunChecksReply[] = [
     { state: "waiting-for-settings" },
-    { state: "done", verdict: "a", kind: null, component: null, reasons: ["c"], nextStep: null },
+    { state: "verdict", verdict: "not-proven", kind: null, component: null, reasons: ["signed-bytes-unknown"], nextStep: "sender-log" },
   ];
   assert.equal(replies.length, 2);
   assert.equal(CARD_ACTION, "get_behaviour_card");

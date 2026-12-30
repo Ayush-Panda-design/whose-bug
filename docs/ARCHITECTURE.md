@@ -78,7 +78,7 @@ No desk imports from another site. The main site names no vendor outside `sample
 Tested on 30 December in Chrome: requests from the worker failed, including to its own origin, and exporting a key was refused.
 
 - **In:** `load` transfers bytes and the secret. The worker imports every key form as a non-extractable key, then drops its copy of the string. The page clears the input field.
-- **Engine inside:** the engine receives a function, `matches(candidate) → key form | null`. It never receives a secret. This resolves the conflict in the first plan, where `CaseInput` held secrets.
+- **Engine inside:** the engine receives a function, `matches(candidate) → key forms`. It never receives a secret. This resolves the conflict in the first plan, where `CaseInput` held secrets.
 - **Out:** results with positions, lengths and reason codes. The evidence view asks for windows of at most 4 KB. No message returns the secret.
 - **Stop:** `terminate()` ends work at once and destroys the evidence.
 

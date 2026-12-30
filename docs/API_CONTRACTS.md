@@ -142,7 +142,7 @@ Typed requests with an ID, and one reply each: `{ id, ok: true, value }` or `{ i
 | Message | Input | Reply |
 | --- | --- | --- |
 | `load` | Case ID, bytes, headers, secrets, sender copy, captures | Lengths, scheme found, key forms tried |
-| `run` | Case ID, statements, confirmed settings, `chainComplete` | `CaseResult` |
+| `run` | Case ID, statements, confirmed settings, `chainComplete`, tolerance, `applicationUses` | `CaseResult` |
 | `window` | Which body, start, length up to 4,096 | Bytes, for the evidence view |
 | `scan` | Outgoing text up to 256 KB | `{ found: boolean }` |
 | `clear` | None | Done. The page then calls `terminate()` |
@@ -152,11 +152,11 @@ An unknown message or case ID is refused. No message returns the secret, the key
 ## 8. Engine interface
 
 ```ts
-type Oracle = (candidate: Uint8Array) => Promise<KeyForm | null>;
+type Oracle = (candidate: Uint8Array) => Promise<readonly KeyForm[]>;
 function investigate(input: CaseInput, matches: Oracle): Promise<CaseResult>;
 ```
 
-`CaseInput` follows [VERIFICATION.md, section 2](VERIFICATION.md#2-inputs-defined-exactly). **It has no secret field.** `CaseResult` holds the case status, the four findings, verdict, kind, component or segment, reason codes, tests tried, missing evidence and next step. Text for the screen is made from codes in the main site, so the engine returns no sentences.
+`CaseInput` follows [VERIFICATION.md, section 2](VERIFICATION.md#2-inputs-defined-exactly). **It has no secret field.** The oracle returns every key form that matches, and an empty list for none. While a secret is being replaced, one header holds a signature for each, and the first match alone would blame the wrong one. `CaseResult` holds the case status, the four findings, verdict, kind, component or segment, reason codes, tests tried, missing evidence and next step. Text for the screen is made from codes in the main site, so the engine returns no sentences.
 
 ## 9. Export
 
