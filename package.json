@@ -17,9 +17,11 @@
     "typecheck": "tsc -b",
     "lint": "eslint . --max-warnings 0",
     "test": "npm run build && node --test \"packages/*/build/test/**/*.test.js\" \"scripts/test/**/*.test.mjs\"",
+    "e2e": "playwright test",
     "verify": "node scripts/verify-vendor.mjs && npm run typecheck && npm run lint && npm test"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
     "@types/node": "24.19.5",
     "ajv": "8.21.0",
     "eslint": "10.17.0",

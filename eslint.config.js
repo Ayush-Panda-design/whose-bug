@@ -137,6 +137,11 @@ export default defineConfig(
     languageOptions: { globals: { process: "readonly", URL: "readonly", Buffer: "readonly" } },
     rules: { "no-undef": "error", "no-unused-vars": "error", "prefer-const": "error", "no-var": "error", eqeqeq: "error" },
   },
+  {
+    // This one runs inside the test page.
+    files: ["tests/e2e/support/harness.js"],
+    languageOptions: { globals: { window: "readonly", document: "readonly", location: "readonly", performance: "readonly" } },
+  },
 
   // Static rules from docs/TESTING_STRATEGY.md, section 1.
   {
