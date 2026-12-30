@@ -84,6 +84,16 @@ test("Gatelane: nothing before consent, then one card, with no key and no link l
   expect(await events(main)).toEqual([]);
 });
 
+test("on a phone, the whole consent card is on screen", async ({ main }) => {
+  await main.setViewportSize({ width: 360, height: 740 });
+  await ask(main, GATELANE);
+  await expect(decline(main)).toBeInViewport({ ratio: 1 });
+  await expect(main.locator("#consent-heading")).toBeInViewport({ ratio: 1 });
+  expect(await main.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+  await decline(main).click();
+  await expect(status(main)).toHaveText("Finished. Cards received: 0 of 1.");
+});
+
 test("after a refusal, the desk gets no request", async ({ main, startDesk }) => {
   const desk = await startDesk();
   await ask(main, networkOf(desk));

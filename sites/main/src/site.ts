@@ -54,6 +54,8 @@ function askVisitor(desk: Desk, text: string): Promise<boolean> {
   const decline = element("consent-decline", HTMLButtonElement);
   card.hidden = false;
   element("consent-heading", HTMLElement).focus();
+  // On a phone, the buttons would otherwise stay below the edge of the screen.
+  card.scrollIntoView({ block: "nearest" });
   return new Promise((resolve) => {
     const answer = (value: boolean) => () => {
       allow.onclick = null;

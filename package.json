@@ -19,6 +19,8 @@
     "test": "npm run build && node --test \"packages/*/build/test/**/*.test.js\" \"sites/*/build/test/**/*.test.js\" \"scripts/test/**/*.test.mjs\"",
     "serve": "node scripts/serve.mjs",
     "e2e": "npm run build && playwright test",
+    "check:local": "npm run build && node scripts/check-local.mjs",
+    "check:live": "npm run build && node scripts/check-live.mjs",
     "verify": "node scripts/verify-vendor.mjs && npm run typecheck && npm run lint && npm test"
   },
   "devDependencies": {
