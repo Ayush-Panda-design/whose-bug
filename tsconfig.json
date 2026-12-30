@@ -2,6 +2,10 @@
   "files": [],
   "references": [
     { "path": "packages/contracts" },
-    { "path": "packages/contracts/test" }
+    { "path": "packages/contracts/test" },
+    { "path": "sites/main" },
+    { "path": "sites/main/test" },
+    { "path": "sites/gatelane" },
+    { "path": "tests/e2e" }
   ]
 }

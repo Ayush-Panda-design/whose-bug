@@ -1,0 +1,11 @@
+{
+  "name": "@whose-bug/site-gatelane",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The desk of Gatelane, a fictional API gateway.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "devDependencies": {
+    "@whose-bug/contracts": "0.0.0"
+  }
+}

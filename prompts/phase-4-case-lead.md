@@ -35,7 +35,7 @@ Check this before you change anything: run `npm ci` and `npm run verify`, and re
 2. **Controller.** The state diagram in ARCHITECTURE.md, with case ID, time limit and Stop. *Done when:* Every transition is tested, including late results.
 3. **Case facts and settings.** Components, and settings built from cards. Confirmed by the visitor. *Done when:* No vendor or setting name appears in main site code outside `samples/`.
 4. **Agent actions.** `get_case_brief`, `suggest_settings`, `run_checks`, and instructions for both agents. *Done when:* Outputs match API_CONTRACTS.md, section 6.
-5. **Egress guard.** Wraps `fetch` before the runtime starts. Also checks action arguments and consent text. *Done when:* A planted leak is stopped, and the case still reaches its verdict.
+5. **Egress guard.** Wraps `fetch` before the runtime starts. Also checks action arguments and consent text. Refuses every origin that is not ours, a chosen desk or the model service, which closes B20 in REQUIREMENTS.md. *Done when:* A planted leak is stopped, and the case still reaches its verdict.
 6. **Run log and report.** Typed safe events. Markdown export. *Done when:* The export contains only the fields in API_CONTRACTS.md, section 9.
 7. **Four samples.** The cases in BLUEPRINT.md, section 5. *Done when:* Each gives its expected verdict on live sites.
 

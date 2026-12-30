@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gatelane desk</title>
+    <meta name="description" content="What Gatelane's edge gateway does to webhook bodies.">
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/site.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Gatelane</h1>
+      <p>An edge gateway for APIs. <a href="/docs.html">Documentation</a></p>
+      <p class="note">Gatelane is a fictional vendor, made for the Whose Bug? project. There is no such product.</p>
+    </header>
+    <main>
+      <section aria-labelledby="card-heading">
+        <h2 id="card-heading">Behaviour card</h2>
+        <p>What the edge gateway does to a request body, in a form that other sites can read. Any site may read it.</p>
+        <pre id="card" tabindex="0" aria-labelledby="card-heading">Reading the card.</pre>
+      </section>
+      <section id="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the Gatelane desk</h2>
+        <p>Messages go to the AI model service that you choose in the settings below. Never paste a signing secret or a webhook body here.</p>
+        <p id="assistant-status" role="status">Connecting the chat. If this message stays, the chat could not load.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

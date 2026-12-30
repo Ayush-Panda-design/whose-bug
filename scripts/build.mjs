@@ -1,10 +1,11 @@
 // Compiles every package, then publishes each site to dist/<site>/.
-// Phase 0 has no sites, so it compiles and says so.
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { publishSite, sizeOf } from "./publish.mjs";
+import { readDeployConfig } from "./serve.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
@@ -17,7 +18,7 @@ function folders(parent) {
 }
 
 // Start clean. Otherwise a deleted test would leave a compiled copy that still runs.
-for (const folder of folders("packages")) rmSync(path.join(folder, "build"), { recursive: true, force: true });
+for (const folder of [...folders("packages"), ...folders("sites")]) rmSync(path.join(folder, "build"), { recursive: true, force: true });
 
 const tsc = createRequire(import.meta.url).resolve("typescript/lib/tsc.js");
 const compiled = spawnSync(process.execPath, [tsc, "-b", root], { stdio: "inherit" });
@@ -27,10 +28,15 @@ if (compiled.status !== 0) {
   process.exit(compiled.status ?? 1);
 }
 
+const deployed = readDeployConfig();
 const sites = folders("sites");
-if (sites.length > 0) {
-  // Publishing arrives with the first site, in Phase 1. Failing is better than a build that skips a site.
-  process.stderr.write(`build: publishing sites is not implemented yet (${sites.map((site) => path.basename(site)).join(", ")})\n`);
-  process.exit(1);
+for (const site of sites) {
+  const name = path.basename(site);
+  const out = path.join(root, "dist", name);
+  const host = deployed[name]?.host;
+  if (!host) throw new Error(`deploy.config.json has no entry for ${name}`);
+  const warnings = publishSite({ site, out, packagesFolder: path.join(root, "packages"), host });
+  for (const warning of warnings) process.stdout.write(`${name}: ${warning.trim()}\n`);
+  process.stdout.write(`build: published ${name}, ${Math.round(sizeOf(out) / 1024)} KB\n`);
 }
-process.stdout.write("build: compiled, no sites\n");
+if (sites.length === 0) process.stdout.write("build: compiled, no sites\n");

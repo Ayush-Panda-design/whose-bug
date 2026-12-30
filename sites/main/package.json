@@ -1,0 +1,11 @@
+{
+  "name": "@whose-bug/site-main",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The page that takes a case, asks desks and shows the verdict.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "dependencies": {
+    "@whose-bug/contracts": "0.0.0"
+  }
+}

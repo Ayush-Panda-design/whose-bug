@@ -53,8 +53,8 @@ One owner per responsibility. Lint rules enforce the import column.
 | `packages/engine` | Signatures, lossless JSON, rewrites, recovery, verdicts | `contracts` | 2 |
 | `sites/main/src/vault/worker.ts` | Evidence, imported keys, running the engine, scanning text for evidence. A policy probe in Phase 1 | `contracts`, `engine` | 1, 2 |
 | `sites/main/src/vault/client.ts` | Typed messages to the worker. The only way in | `contracts` | 2 |
-| `sites/main/src/investigation/controller.ts` | Case state, time limits, stopping | Modules in this folder, `vault/client` | 4 |
-| `…/investigation/desks.ts` | Desk addresses, slots, link clean-up | `contracts` | 1 |
+| `sites/main/src/investigation/controller.ts` | Case state, time limits, stopping. In Phase 1, only asking the desks | Modules in this folder, `vault/client` | 1, 4 |
+| `…/investigation/desks.ts` | Desk addresses, slots, link clean-up, and removing a desk's MCP, REST and coded tools | `contracts` | 1 |
 | `…/investigation/consent.ts` | Decisions about each contact | `contracts` | 1 |
 | `…/investigation/receipts.ts` | Capturing results of `get_behaviour_card`, and refusing every other action on another site during a case | `contracts` | 1 |
 | `…/investigation/statements.ts` | Turning receipts into statements | `contracts` | 4 |
@@ -62,8 +62,8 @@ One owner per responsibility. Lint rules enforce the import column.
 | `…/investigation/run-log.ts` | Safe events | `contracts` | 4 |
 | `…/investigation/report.ts` | Summary for agents, export text | `contracts` | 4 |
 | `…/investigation/limits.ts` | Every number: times, sizes, counts | Nothing | 1 |
-| `sites/main/src/case-facts.ts` | Components, confirmed settings, description | `contracts` | 4 |
-| `sites/main/src/site-actions.ts` | The main site's agent actions | `case-facts`, `report` | 1 |
+| `sites/main/src/case-facts.ts` | Components, confirmed settings, description. Fixed sample facts in Phase 1 | `contracts` | 1, 4 |
+| `sites/main/src/site-actions.ts` | The main site's agent actions | `case-facts`, `report`, runtime types | 1 |
 | `sites/main/src/samples/` | Four sample cases | `contracts` | 4 |
 | `sites/main/src/views/`, `ui/` | Everything on screen | `controller`, `vault/client` | 5 |
 | `sites/<desk>/` | One vendor's card, passages and page | `contracts` types only | 1, 3 |

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Logging: Gatelane documentation</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header>
+      <p><a href="/">Gatelane</a></p>
+      <h1>Logging</h1>
+      <p class="note">Gatelane is a fictional vendor, made for the Whose Bug? project. There is no such product.</p>
+    </header>
+    <main>
+      <p>Edge gateway 2026.12. Reviewed on 30 December 2026.</p>
+      <h2 id="setting">The body logging setting</h2>
+      <p>Body logging is off by default. To check it, open Routes, then your route, then Logging.</p>
+      <h2 id="bodies">What it does to a body</h2>
+      <p>When body logging is on, JSON bodies are re-encoded before they are forwarded.</p>
+      <p>The gateway parses the body to record it, then writes it again with a space after each comma and colon, and with every character outside ASCII as an escape. The data is the same. The bytes are not, so a signature made over the original bytes no longer matches.</p>
+      <p>When body logging is off, the body is forwarded as it arrived.</p>
+      <h2 id="not-covered">Not covered here</h2>
+      <p>This page does not say in which order the gateway forwards headers.</p>
+    </main>
+  </body>
+</html>

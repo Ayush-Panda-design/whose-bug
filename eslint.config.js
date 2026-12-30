@@ -80,7 +80,7 @@ export const importRules = [
   mayImport([`${INVESTIGATION}/egress-guard.ts`], ["../vault/client.js"]),
   mayImport([`${INVESTIGATION}/limits.ts`], []),
   mayImport(["sites/main/src/case-facts.ts"], [CONTRACTS]),
-  mayImport(["sites/main/src/site-actions.ts"], ["./case-facts.js", "./investigation/report.js"]),
+  mayImport(["sites/main/src/site-actions.ts"], ["./case-facts.js", "./investigation/report.js", "./runtime/"]),
   mayImport(["sites/main/src/samples/**/*.ts"], ["./", CONTRACTS]),
   mayImport(
     ["sites/main/src/views/**/*.ts", "sites/main/src/ui/**/*.ts"],
@@ -134,8 +134,18 @@ export default defineConfig(
   {
     files: ["**/*.{js,mjs}"],
     plugins: { "@typescript-eslint": tseslint.plugin },
-    languageOptions: { globals: { process: "readonly", URL: "readonly", Buffer: "readonly" } },
+    languageOptions: { globals: { process: "readonly", URL: "readonly", Buffer: "readonly", fetch: "readonly", AbortSignal: "readonly", setTimeout: "readonly" } },
     rules: { "no-undef": "error", "no-unused-vars": "error", "prefer-const": "error", "no-var": "error", eqeqeq: "error" },
+  },
+  {
+    // Parts of this one run inside the live page.
+    files: ["scripts/check-live.mjs"],
+    languageOptions: { globals: { document: "readonly", localStorage: "readonly", Worker: "readonly" } },
+  },
+  {
+    // This one runs inside the test page.
+    files: ["tests/e2e/support/harness.js"],
+    languageOptions: { globals: { window: "readonly", document: "readonly", location: "readonly", performance: "readonly" } },
   },
 
   // Static rules from docs/TESTING_STRATEGY.md, section 1.

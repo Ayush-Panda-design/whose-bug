@@ -37,7 +37,7 @@ Read on 30 December 2026 from the [rules](https://cognizant-agenticweb.devpost.c
 
 ## 3. Runtime behaviour
 
-Tested in Chrome on 30 December 2026 with throwaway sites on separate local origins. Phase 1 repeats each test against the vendored copy as `tests/e2e/runtime-contract.spec.ts`. If one fails, stop: the design depends on it.
+Tested in Chrome on 30 December 2026 with throwaway sites on separate local origins. `tests/e2e/runtime-contract.spec.ts` repeats each one against the vendored copy. If one fails, stop: the design depends on it.
 
 | ID | Behaviour | Evidence |
 | --- | --- | --- |
@@ -58,6 +58,11 @@ Tested in Chrome on 30 December 2026 with throwaway sites on separate local orig
 | B15 | The runtime sets inline styles, so `style-src 'self'` alone blocks them | Ran, 4 violations |
 | B16 | The whole case runs under the page policy in SECURITY_MODEL.md, section 4 | Ran, 0 violations |
 | B17 | A partner's action that changes something can hold the turn while it waits for its own confirmation. Returning `null` from a wrapped `engine.actions.execute` refuses it, and the turn goes on | Ran. Past 30 seconds without the refusal, 0.2 seconds with it |
+| B18 | A desk's REST tool calls any address, with any method, with no consent and without `actions.execute` | Ran in Phase 1. A POST reached a third site |
+| B19 | An MCP server on the desk's own origin runs with no consent and without `actions.execute` | Ran in Phase 1. `tools/call` reached it |
+| B20 | A desk's manifest can name a network file on a third origin, which is fetched with no consent | Ran in Phase 1 |
+
+**Recheck in Phase 1, 30 December 2026, Google Chrome:** B1 to B17 hold on the vendored copy, including B7, B13 and B14, which had only been read. B18 to B20 are new. They are why `desks.ts` removes tools from a desk's network. In B4, `peerOrigin` is a host such as `desk.example`, not an origin.
 
 ## 4. Not verified
 
@@ -65,12 +70,20 @@ Each has an owner phase. Do not build on one before it is checked.
 
 | ID | Assumption | Checked in |
 | --- | --- | --- |
-| A1 | The chosen hosts send the headers in `_headers`, including on the worker script | Phase 1 |
-| A2 | Hosts serve `bridge/action-bridge.html` without a redirect that breaks framing | Phase 1 |
+| A1 | **Settled on 30 December 2026** with `check:live`. Cloudflare Pages and Netlify both send them exactly, and the vault worker's policy arrives on the main site | Again for each new host |
+| A2 | Hosts serve `bridge/action-bridge.html` without a redirect that breaks framing. **Settled on 30 December 2026** with `check:live`. Cloudflare Pages redirects to `/bridge/action-bridge`, and the bridge still loads in a frame and returns the card. Netlify does not redirect | Again for each new host |
 | A3 | GitHub Pages serves `.well-known` and dot files with `.nojekyll` | Phase 3 |
-| A4 | Free limits of each host and model service. Our figures came from search extracts | Phase 1, on each provider's page |
-| A5 | A real model accepts the page's requests. Only scripted mode was run | Phase 1, `check_site.mjs` with a key |
+| A4 | **Settled on 30 December 2026** for the two hosts and the model service that Phase 1 uses, from their own pages. See the table below. GitHub Pages and the spare hosts are still open | Phase 3 for the rest |
+| A5 | A real model accepts the page's requests. **Shown for Gatelane on 30 December 2026** with `google/gemma-4-31b-it:free`. For the main site, not yet | Phase 1, `npm run check:live` with a key |
 | A6 | Removing a tool from a nested agent works as it does for the front agent | Phase 4 |
 | A7 | Judges try the site without a key | Assumed. No-key mode is the default either way |
 | A8 | The kit does not change before 11 January | Phase 7, refresh check on 9 January |
 | A9 | The design works in Firefox and Safari. Only Chrome was tested | Phase 5, smoke test |
+
+### Free limits, read on 30 December 2026
+
+| Service | Limit | What it means for us |
+| --- | --- | --- |
+| Cloudflare Pages | 500 builds a month, 20,000 files, 25 MiB for each file. Up to 1,000 files by drag and drop. 100 header rules, 2,000 characters for each line | Far above what we need. A project made by drag and drop cannot switch to Git later |
+| Netlify | 300 credits a month: 15 for each production deploy, 20 for each GB, 2 for each 10,000 requests. **At zero, every site on the account is paused** | At most a few deploys. Deploy only a build that passed |
+| OpenRouter, free models | 20 requests a minute, and 50 a day without bought credits | Enough for a visitor's few questions. Not for repeated checks |

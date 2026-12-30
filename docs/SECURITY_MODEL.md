@@ -1,6 +1,6 @@
 # Security model
 
-This file owns the data policy, threats and controls. "Enforced by" names the mechanism. "Tested by" names the test. **A control without both is a plan, not a property.** As of version 2, nothing here is implemented. Items marked † were tried in a throwaway build on 30 December 2026.
+This file owns the data policy, threats and controls. "Enforced by" names the mechanism. "Tested by" names the test. **A control without both is a plan, not a property.** Phase 1 implements consent, T5, T6, T8, T9, T11, T18 and T19 as far as asking a desk needs them, and the policies in section 4. The vault, the guard, the engine and the statement gate do not exist yet. Items marked † were tried in a throwaway build on 30 December 2026.
 
 ## 1. Data policy
 
@@ -48,6 +48,7 @@ Applied from Phase 1, not saved for the end.
 | --- | --- |
 | Main page | `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; frame-src https:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'` |
 | Vault worker script | `default-src 'none'; script-src 'self'` |
+| The runtime's sandbox worker script | `default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'`, as the kit asks |
 | Desk page | The same as the main page, with `connect-src 'self' https:` and `frame-src https:` only if its chat needs them |
 | Any `bridge/` page | As the main page, without `frame-ancestors`, because other sites must frame it |
 
@@ -70,7 +71,7 @@ Actors: **HD** hostile or compromised desk, **HP** hostile page elsewhere, **SC*
 | T5 | Page | HD | Script in card text | Page takeover, evidence read | `textContent` only, strict script policy, `bad-text` rule | Policy violation report in tests | None needed | A flaw in the official runtime's own rendering |
 | T6 | Availability | HD, BU | Never answers, or answers slowly | Case hangs | 45-second limit | `timed-out` | Ask again, others kept | A desk request already sent may finish later |
 | T7 | Availability | HD | Huge or deeply nested card | Page freezes | Runtime's 64 KB limit †, our 32 KB, 8 levels and counts | `invalid-card` | Others kept | None known |
-| T8 | Consent | HD | Desk leads to further sites † | Contact the visitor did not choose | Refuse any origin not chosen in this case. In the test, the further site got no request † | `blocked-origin` event | None needed | The chosen desk's own server can contact anyone |
+| T8 | Consent | HD | Desk leads to further sites † | Contact the visitor did not choose | Refuse any origin not chosen in this case. In the test, the further site got no request †. The consent card does not cover a desk's MCP, REST or coded tools (B18, B19), so `desks.ts` removes them before its agents run | `blocked-origin` event | None needed | The chosen desk's own server can contact anyone |
 | T9 | Visitor's network | HD, US | Pasted address points to a router or internal service | Internal service probed | HTTPS only. Private, local, link-local and single-label names refused. Checked again on each address the runtime loads | `bad-address` | None needed | A public name that resolves to a private address. Browsers do not reveal DNS results |
 | T10 | Verdict | HD | Card changes between reads | Inconsistent result | Digest of the first card. A change drops both | `changed-during-case` | Start a new case | Different cards for different visitors |
 | T11 | Page | HP | Our page framed under another | Click theft | `frame-ancestors 'none'` | Header test on the live site | Fix host settings | None in current browsers |
@@ -81,12 +82,13 @@ Actors: **HD** hostile or compromised desk, **HP** hostile page elsewhere, **SC*
 | T16 | Evidence | HD | Bridge frame reads our page | Disclosure | Separate origin, the runtime's frame sandbox | Leak suite | None needed | The desk learns the visitor's IP address |
 | T17 | Availability | US | Very large body | Page freezes | 256 KB limit. Work in the worker | `cannot-check` | `terminate()`, reload evidence | None known |
 | T18 | Past case | US | Shared computer | Old case seen | Nothing saved. Desk links that the runtime stores are deleted after each run | Storage test | Close the tab | In key mode the runtime stores the model key on disk. The page says so |
-| T19 | Other sites | US, HD | The model or the script calls an action on a pasted site that saves or orders something | Unwanted change on a stranger's site, or a case that hangs † | During a case, refuse every action on another origin except `get_behaviour_card` † | `refused-action` event | None needed | In the chat panel, only read actions are allowed, and a site can mislabel one as a read |
+| T19 | Other sites | US, HD | The model or the script calls an action on a pasted site that saves or orders something | Unwanted change on a stranger's site, or a case that hangs † | During a case, refuse every action on another origin except `get_behaviour_card` †. MCP and REST tools do not pass through that check, so `desks.ts` removes them | `refused-action` event | None needed | In the chat panel, only read actions are allowed, and a site can mislabel one as a read |
 
 ### Notes
 
 - **Pop-ups:** the runtime offers one when a bridge fails. The page always refuses.
-- **MCP servers declared by a desk** are other origins, so T8 covers them.
+- **Tools that need no consent card:** a desk's REST tool, and an MCP server on the desk's own origin, run without a consent card and without `actions.execute` (B18, B19). An earlier version of this file said that T8 covered them. It did not. `desks.ts` keeps only agents, the desk's own actions and other networks.
+- **Not covered until Phase 4:** a desk's manifest can name its network file on a third origin, and the runtime fetches it with no consent (B20). The request carries nothing of the visitor's but their IP address. The egress guard must refuse every origin that is not ours, a chosen desk or the model service.
 - **Cookies on local addresses:** the kit keeps the key in a cookie on localhost. Use a low-limit key in development.
 - **Cross-origin isolation headers** (COOP and COEP) are not used. We need no shared memory, and COEP would block desk frames.
 

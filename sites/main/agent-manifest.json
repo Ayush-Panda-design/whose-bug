@@ -1,0 +1,58 @@
+{
+  "brand": "Whose Bug?",
+  "networks": [
+    {
+      "name": "whose_bug",
+      "front_man": "case_lead",
+      "hocon": "./whose_bug.network.json",
+      "description": "Ask about your webhook signature case.",
+      "tags": ["agentified-website"],
+      "sample_queries": [
+        "Which parts of my webhook's path are in this case?",
+        "What evidence does this case have?",
+        "Why can a proxy break a webhook signature?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "open",
+    "deny_origins": [],
+    "note": "A visitor may choose any desk. The page asks for consent before each contact, and refuses every site the visitor did not choose."
+  },
+  "agent_mcp": {
+    "protocol": "whose-bug-agent-mcp/v1",
+    "network": "whose_bug",
+    "front_man": "case_lead",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#1f5f8b" },
+  "linking": {
+    "protocol": "whose-bug-link/v1",
+    "exports": [
+      { "network": "whose_bug", "front_man": "case_lead", "aliases": ["whose_bug", "case_lead"], "url": "whose_bug" }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_case_brief"]
+  }
+}
