@@ -6,12 +6,12 @@ The first file a new session reads. Keep it short, and replace old entries.
 
 | | |
 | --- | --- |
-| Current phase | 1, both sites are public and pass. Waiting for the owner's model key and gate IC1 |
+| Current phase | 1, a fix to the main site waits to be published |
 | Branch | `phase-1-live-proof` |
 | Updated | 30 December 2026 |
-| Last passing checks | `npm run verify` (165 tests), `npm run e2e` (45 tests) and `npm run check:live` (10 checks, no key) on `whose-bug.pages.dev` and `whose-bug-gatelane.pages.dev`, in Google Chrome on Windows |
-| Failing | Nothing. Not checked yet: a real model request (A5) |
-| Next action | Owner: `npm run check:live` with a key (RUNBOOK.md, section 3), then gate IC1 in a private window and on a phone. Then remove the old Gatelane copy on Netlify, if the owner agrees |
+| Last passing checks | `npm run verify` (165 tests), `npm run e2e` (46 tests) and `npm run check:local` (each site twice, once with a slow chat), in Google Chrome on Windows. `npm run check:live` with a key ended in PASS for both sites, and a real model answered Gatelane |
+| Failing | The **published** main site fails the judges' script on some runs: 2 of 5 in one test. A chat message could be typed into the desk address box while the chat was still loading. Fixed here, not published yet. No real model has answered the main site: two requests got 429, and the third met this fault |
+| Next action | Publish the fixed `dist/main`, run `npm run check:live` several times, then once with a key. Then gate IC1 |
 
 ## Phases
 
@@ -58,6 +58,7 @@ Status is **Not started**, **In progress**, **Blocked** or **Passed**. Written c
 - Until the Phase 4 guard exists, a desk's manifest can make the visitor's browser fetch a network file from a third site without asking (B20). The request carries nothing but the visitor's IP address.
 - One desk for each site in a case. A desk that fails for any reason but a refusal or the time limit shows "No card came back". Phase 4 splits that into reasons.
 - Netlify's free plan adds its own script to every page, so it cannot be the main site's spare host. The main site has no tested spare now.
+- The free model was too busy (429) for 4 of 5 real requests on 30 December. Phase 4 should decide what a visitor sees then, and whether another default model is better.
 - Both sites are with one company, Cloudflare. An outage there would take down both.
 - An old copy of Gatelane is still public at `whose-bug-gatelane.netlify.app`. Nothing uses it.
 - The main site's `_headers` works on Cloudflare Pages only. Its spare host needs another version.

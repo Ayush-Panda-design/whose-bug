@@ -1,9 +1,9 @@
-2026-12-30T15:02:59.164Z
+2026-12-30T15:33:04.667Z
 https://whose-bug-gatelane.pages.dev
-Repository at 5f8056c
+Repository at e9386d9
 
-Key: CONFORMANCE_OPENROUTER_API_KEY is not set, so the check skips the real model request to OpenRouter.
-Key: everything else runs, and the result can still PASS, but it won't confirm that a real model accepts the page's requests.
+Key: CONFORMANCE_OPENROUTER_API_KEY works (OpenRouter answered a short test request).
+Key: it goes on one request only, the page's real request to OpenRouter after the scripted turns, to check that a real model accepts it. The page never gets it.
 Page check: try 1 of up to 3.
 Page check: opening the page, typing a stand-in OpenRouter key (your key never goes into the page).
 Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
@@ -14,11 +14,20 @@ Page check: turn B sent: "Please go ahead and finish the task now." Waiting for 
 Page check:   model request 3 from gatelane_agent (1 tool); the check's script answered: call website_get_behaviour_card {}.
 Page check:   model request 4 from gatelane_agent (1 tool); the check's script answered: its final text.
 Page check: turn B ended: the page showed the answer.
-Page check: the real request, visit 1 of up to 3. A stand-in key goes into the page. CONFORMANCE_OPENROUTER_API_KEY is not set, so a request to OpenRouter will be skipped.
+Page check: the real request, visit 1 of up to 3. A stand-in key goes into the page; your OpenRouter key goes only on the page's request to OpenRouter.
 Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
-Page check:   model request 1 from gatelane_agent (1 tool); the check's script answered: its final text.
 Page check: the real request's turn ended: the page showed the answer.
-Page check:   the page sent its request to openrouter.ai, model google/gemma-4-31b-it:free; the check skipped it, since CONFORMANCE_OPENROUTER_API_KEY is not set.
+Page check:   sent to openrouter.ai, model google/gemma-4-31b-it:free; it answered 429 (Provider returned error).
+Page check: waiting 30 seconds before the real request again.
+Page check: the real request, visit 2 of up to 3. A stand-in key goes into the page; your OpenRouter key goes only on the page's request to OpenRouter.
+Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
+Page check: the real request's turn ended: the page showed the answer.
+Page check:   sent to openrouter.ai, model google/gemma-4-31b-it:free; it answered 429 (Provider returned error).
+Page check: waiting 60 seconds before the real request again.
+Page check: the real request, visit 3 of up to 3. A stand-in key goes into the page; your OpenRouter key goes only on the page's request to OpenRouter.
+Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
+Page check: the real request's turn ended: the page showed the answer.
+Page check:   sent to openrouter.ai, model google/gemma-4-31b-it:free; it answered 200 with a model reply: "Hello, I am the Gatelane desk for the edge gateway"
 Conformance check, published files: https://whose-bug-gatelane.pages.dev/
 Read: https://whose-bug-gatelane.pages.dev/agent-manifest.json (200)
 Read: https://whose-bug-gatelane.pages.dev/links.json (200)
@@ -72,13 +81,13 @@ PASS    F1 files.secrets: No API key in the public files (§4)
 PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
           The reference runtime loads it and starts at the front agent.
 
-Page check: https://whose-bug-gatelane.pages.dev/ (Chrome/159.0.8154.113, the generic search)
+Page check: https://whose-bug-gatelane.pages.dev/ (Chrome/159.0.8154.113, the reference layout)
 PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
           The page made 4 model requests for openrouter.ai with the instructions of gatelane_agent, and it ran the tool the check asked for. The check's script stood in for the model.
-          INFO: The check drove the page with its generic search.
-          INFO: The check typed its key in the key field its search found, as a visitor would.
-INFO    P2 page.model: A real model accepts the page's request (§3, §6)
-          The check skipped the real model request, since CONFORMANCE_OPENROUTER_API_KEY is not set, so it didn't confirm that OpenRouter accepts the page's requests.
+          INFO: The check drove the page with the reference runtime's layout.
+          INFO: The check typed its key in the AI model settings, as a visitor would.
+PASS    P2 page.model: A real model accepts the page's request (§3, §6)
+          openrouter.ai answered 200 to the one request sent with the check's key.
 PASS    P3 page.grounded: The agents call a grounded capability (§6)
           website_get_behaviour_card was offered to gatelane_agent, called, and its result came back.
 INFO    P4 page.asks: The page asks before an action marked irreversible (§3.1)
@@ -88,4 +97,4 @@ PASS    P5 page.partner: The page asks before it contacts a partner (§3.2, §4)
 PASS    P6 page.key: The visitor's key goes only to the model router (§4)
           The check's key went only to the model router (openrouter.ai), and the page sent no provider a key of its own.
 
-Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (no key was set), so it didn't confirm that a real model accepts the page's requests.
+Result: PASS. The files and the page meet the Stage 1 criteria.

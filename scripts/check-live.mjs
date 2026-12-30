@@ -189,6 +189,9 @@ function checkUnknownDesk(desk) {
 async function checkJudges({ name, address }) {
   const { code, text, result } = await judge(`${address}/`, { local, real: !local });
   process.stdout.write(`      ${name}: ${result}\n`);
+  // A warning never fails a site there, but it can mean that no real model answered.
+  const lines = text.split(/\r?\n/);
+  for (const [index, line] of lines.entries()) if (/^\s*WARN\b/.test(line)) process.stdout.write(`      ${name}: ${line.trim()}\n        ${lines[index + 1]?.trim() ?? ""}\n`);
   if (!local) {
     const commit = execFileSync("git", ["rev-parse", "--short", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
     const folder = path.join(root, "docs/conformance");

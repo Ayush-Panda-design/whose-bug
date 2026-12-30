@@ -132,6 +132,9 @@ function startForm(): void {
         element("consent", HTMLElement).hidden = true;
       });
   });
+  // Off until now. While the chat is still loading, this would be the only text box on the
+  // page, and a visitor, or the judges' script, could type a chat message into it.
+  element("desk-addresses", HTMLTextAreaElement).disabled = false;
   button.disabled = false;
 }
 

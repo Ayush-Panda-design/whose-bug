@@ -9,6 +9,23 @@ test("the chat panel loads, and says that it needs a key", async ({ page }) => {
   await expect(page.locator("#ns-input")).toBeVisible();
 });
 
+test("until the chat box is there, no other box can take a message meant for it", async ({ page }) => {
+  let release = (): void => undefined;
+  const held = new Promise<void>((resolve) => { release = resolve; });
+  await page.route("**/agent-manifest.json", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto(MAIN);
+  await expect(page.getByLabel("Desk addresses")).toBeVisible();
+  const ready = page.locator("textarea:enabled, input:enabled, [contenteditable]");
+  await expect(page.locator("#ns-input")).toHaveCount(0);
+  await expect(ready).toHaveCount(0);
+  release();
+  await expect(page.locator("#ns-input")).toBeEnabled();
+  await expect(page.getByLabel("Desk addresses")).toBeEnabled();
+});
+
 test("without a key, the scripted network reads the case brief and asks for no link", async ({ page }) => {
   await page.goto(MAIN);
   const result = await page.evaluate(async () => {

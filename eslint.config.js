@@ -134,7 +134,7 @@ export default defineConfig(
   {
     files: ["**/*.{js,mjs}"],
     plugins: { "@typescript-eslint": tseslint.plugin },
-    languageOptions: { globals: { process: "readonly", URL: "readonly", Buffer: "readonly", fetch: "readonly", AbortSignal: "readonly" } },
+    languageOptions: { globals: { process: "readonly", URL: "readonly", Buffer: "readonly", fetch: "readonly", AbortSignal: "readonly", setTimeout: "readonly" } },
     rules: { "no-undef": "error", "no-unused-vars": "error", "prefer-const": "error", "no-var": "error", eqeqeq: "error" },
   },
   {

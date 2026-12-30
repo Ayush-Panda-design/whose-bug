@@ -109,6 +109,7 @@ Known problems:
 
 - **The comparison freezes.** Compare in pieces inside the worker.
 - **The judges' script cannot find the chat.** Keep the kit's IDs, or add its `data-agent-check` marks.
+- **The judges' script passes only sometimes.** It typed into another text box, because the chat was not loaded yet. Keep every other text box disabled until the chat is there. `check:local` tests this with a slow chat.
 - **A lane moves without an event.** It is driven by a timer. Remove it.
 
 ## 12. Completion report
