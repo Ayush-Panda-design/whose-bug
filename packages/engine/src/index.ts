@@ -6,3 +6,4 @@ export * from "./rewrites.js";
 export * from "./signature.js";
 export * from "./signed-bytes.js";
 export * from "./types.js";
+export * from "./verdict.js";

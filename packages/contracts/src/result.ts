@@ -50,7 +50,9 @@ export const REASON_CODES = [
   "no-rewrite-fits",
   "several-rewrites-fit",
   "only-two-rewrites-fit",
+  "fits-only-after-the-change",
   "arrival-not-shown",
+  "setting-not-confirmed",
   "received-not-raw",
   "chain-not-complete",
   "statement-missing",
@@ -125,7 +127,7 @@ export type TestTried =
   | { readonly test: "capture"; readonly index: number; readonly outcome: "valid" | "invalid" | "refused" | "set-aside"; readonly reason: ReasonCode | null }
   | { readonly test: "recovery"; readonly candidates: number; readonly outcome: "found" | "not-found" }
   | { readonly test: "rewrite"; readonly step: Step; readonly outcome: "fits" | "does-not-fit" | "changes-nothing" | "not-testable" | "switched-off" }
-  /** Only pairs that fit are listed. */
+  /** Only pairs that fit are listed, and at most 20. */
   | { readonly test: "two-rewrites"; readonly steps: readonly [Step, Step]; readonly outcome: "fits" };
 
 export interface CaseResult {
