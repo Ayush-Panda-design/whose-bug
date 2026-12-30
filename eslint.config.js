@@ -134,8 +134,13 @@ export default defineConfig(
   {
     files: ["**/*.{js,mjs}"],
     plugins: { "@typescript-eslint": tseslint.plugin },
-    languageOptions: { globals: { process: "readonly", URL: "readonly", Buffer: "readonly", fetch: "readonly" } },
+    languageOptions: { globals: { process: "readonly", URL: "readonly", Buffer: "readonly", fetch: "readonly", AbortSignal: "readonly" } },
     rules: { "no-undef": "error", "no-unused-vars": "error", "prefer-const": "error", "no-var": "error", eqeqeq: "error" },
+  },
+  {
+    // Parts of this one run inside the live page.
+    files: ["scripts/check-live.mjs"],
+    languageOptions: { globals: { document: "readonly", localStorage: "readonly", Worker: "readonly" } },
   },
   {
     // This one runs inside the test page.
