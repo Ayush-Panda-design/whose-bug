@@ -22,7 +22,8 @@ export function decodeUtf8(bytes: Uint8Array): string | null {
 
 export function sameBytes(a: Uint8Array, b: Uint8Array): boolean {
   if (a.length !== b.length) return false;
-  return a.every((byte, index) => byte === b[index]);
+  for (let index = 0; index < a.length; index += 1) if (a[index] !== b[index]) return false;
+  return true;
 }
 
 export function joinBytes(...parts: readonly Uint8Array[]): Uint8Array {

@@ -106,6 +106,7 @@ C1 to C13 were named in the review brief. The review found C14 to C32. C33 and C
 | 30 Dec 2026 | 2 | The owner approved eight clarifications of VERIFICATION.md with the Phase 2 plan: `applicationUses` separates "not reproduced" from "Proven, configuration", Proven for a component also needs a `raw` body, how a capture is matched to a Stripe-style delivery, steps that change nothing do not count, the exact bytes of some rewrites, any valid capture may supply the signed bytes, two more next steps, and two rewrites in a row are Ambiguous | Each rule was unclear or had two readings. The stricter reading was taken | Stopping at each one |
 | 30 Dec 2026 | 2 | The oracle returns every key form that matches, not only the first | While a secret is being replaced, one header holds two valid signatures. The first match alone could prove a wrong configuration | Relying on the order in which keys are tried |
 | 30 Dec 2026 | 2 | Result types and code lists live in `packages/contracts/src/result.ts` | The vault client, the report and the screens need them, and may not import the engine | Type parameters, as in Phase 0 |
+| 30 Dec 2026 | 2 | Recovery also starts from the sender's copy when that copy is not signed itself | A delivery log often shows JSON tidied. The same 64 candidates, two steps and HMAC check apply | Asking for a copy that the visitor already gave |
 
 ## 5. Quality gate, 30 December 2026
 
