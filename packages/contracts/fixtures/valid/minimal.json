@@ -1,0 +1,11 @@
+{
+  "card": "behaviour-card/0.1",
+  "vendor": "Acme",
+  "product": "Queue",
+  "product_version": "1",
+  "reviewed": "2026-12-30",
+  "role": "other",
+  "settings": [],
+  "behaviours": [],
+  "not_documented": []
+}

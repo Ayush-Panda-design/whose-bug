@@ -3,7 +3,7 @@
   "vendor": "Paylark",
   "product": "Payment events",
   "product_version": "2026-11",
-  "reviewed": "2027-01-03",
+  "reviewed": "2026-12-30",
   "role": "sender",
   "signing": {
     "scheme": "standard-webhooks.v1",
