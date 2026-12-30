@@ -16,8 +16,9 @@
     "build": "node scripts/build.mjs",
     "typecheck": "tsc -b",
     "lint": "eslint . --max-warnings 0",
-    "test": "npm run build && node --test \"packages/*/build/test/**/*.test.js\" \"scripts/test/**/*.test.mjs\"",
-    "e2e": "playwright test",
+    "test": "npm run build && node --test \"packages/*/build/test/**/*.test.js\" \"sites/*/build/test/**/*.test.js\" \"scripts/test/**/*.test.mjs\"",
+    "serve": "node scripts/serve.mjs",
+    "e2e": "npm run build && playwright test",
     "verify": "node scripts/verify-vendor.mjs && npm run typecheck && npm run lint && npm test"
   },
   "devDependencies": {

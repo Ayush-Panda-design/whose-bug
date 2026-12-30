@@ -1,0 +1,5 @@
+{
+  "sites": {
+    "main": { "host": "cloudflare-pages", "port": 9100, "address": "https://whose-bug.pages.dev" }
+  }
+}

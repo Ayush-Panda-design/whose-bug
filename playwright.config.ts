@@ -15,5 +15,7 @@ export default defineConfig({
   retries: 0,
   reporter: "list",
   timeout: 30_000,
+  // Every built site, each on its own port. It must be ours, so a server that is already there is an error.
+  webServer: { command: "node scripts/serve.mjs", url: "http://localhost:9100/", reuseExistingServer: false },
   use: { launchOptions: { executablePath: browser.path }, trace: "retain-on-failure" },
 });

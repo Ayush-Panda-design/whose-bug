@@ -1,0 +1,26 @@
+:root { --ink: #1c2126; --muted: #57606a; --line: #cfd6dd; --accent: #1f5f8b; --paper: #ffffff; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 1000px; padding: 24px 16px 64px; color: var(--ink); background: var(--paper); font: 16px/1.5 system-ui, sans-serif; }
+h1 { margin: 0; font-size: 2rem; }
+h2 { font-size: 1.25rem; }
+section { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* From the kit's templates/assistant.css. The runtime reads the --ns- variables. */
+#agent-app {
+  --ns-font: system-ui, sans-serif;
+  --ns-bg: #ffffff;
+  --ns-fg: #1c2126;
+  --ns-primary: #1f5f8b;
+  --ns-accent: #1f5f8b;
+  --ns-border: #cfd6dd;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #f4f6f8;
+  --ns-muted: #57606a;
+}
+.assistant-panels { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 16px; margin-top: 16px; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 560px; }
+#agent-app .ns-chat { background: var(--ns-bg); }
+#agent-app .ns-header { flex-wrap: wrap; }
+#agent-app button { margin: 0; }
+@media (max-width: 720px) { .assistant-panels { grid-template-columns: minmax(0, 1fr); } }

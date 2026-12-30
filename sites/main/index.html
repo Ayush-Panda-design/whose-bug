@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Whose Bug?</title>
+    <meta name="description" content="Find out why a webhook signature no longer matches.">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Whose Bug?</h1>
+      <p>Find out why a webhook signature no longer matches, by asking each vendor what its product does to the body.</p>
+    </header>
+    <main>
+      <section id="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the case lead</h2>
+        <p>Messages here go to the AI model service that you choose in the settings below. Never paste a signing secret or a webhook body into the chat.</p>
+        <p id="assistant-status" role="status">Connecting the chat. If this message stays, the chat could not load.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

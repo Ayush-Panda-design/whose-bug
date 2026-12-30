@@ -1,0 +1,11 @@
+{
+  "brand": "Whose Bug?",
+  "networks": [
+    { "name": "whose_bug", "front_man": "case_lead", "hocon": "../whose_bug.network.json", "description": "The same network, run from a fixed script with no AI model." }
+  ],
+  "llm_router": { "base_url": "browser://mock", "mock": true, "byok_router": "https://openrouter.ai/api/v1" },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "open", "deny_origins": [] },
+  "deployment": { "mode": "static" },
+  "actions": { "version": 1, "module": "../site-actions.js", "bridge": "../bridge/action-bridge.html", "agentTools": ["get_case_brief"] }
+}

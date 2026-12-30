@@ -93,6 +93,9 @@ C1 to C13 were named in the review brief. The review found C14 to C32. C33 and C
 | 30 Dec 2026 | 1 | `@playwright/test` 1.66.1, development only. It drives the installed Google Chrome, or Microsoft Edge until Chrome is installed, so no browser is downloaded | TESTING_STRATEGY.md chose Playwright. Judges use Chrome | Playwright's own Chromium, a download of a few hundred megabytes |
 | 30 Dec 2026 | 1 | `desks.ts` removes MCP, REST and coded tools from a desk's network before it runs, and records `refused-action` | B18 and B19 showed that these reach other sites, or change the desk's own, with no consent card and without `actions.execute`. T8 and T19 did not cover them | Refusing the whole desk, which would lose an honest card. Editing the runtime, which is forbidden |
 | 30 Dec 2026 | 1 | On this computer only, `connect-src` and `frame-src` also allow `http://localhost:*` | `https:` does not cover local desks. `check:live` compares the published policy exactly | Local HTTPS with a certificate to install. Switching the policy off in tests, which is forbidden |
+| 30 Dec 2026 | 1 | `case_lead` has its own `desk_rules`: the kit's `partner_rules` without the booking parts, and without reading the case brief | The kit's text makes the agent that reads desks' cards also read the visitor's words. ARCHITECTURE.md, section 5, keeps those apart | The kit's text unchanged |
+| 30 Dec 2026 | 1 | The chat panel asks no desks until Phase 4 | SECURITY_MODEL.md, section 1, has the guard scan a visitor's own words first, and the guard is Phase 4 work. Desks are asked from the page's form | Desks in the chat now, with no guard |
+| 30 Dec 2026 | 1 | Default model service: OpenRouter with `google/gemma-4-31b-it:free`. Three kit warnings are expected: link slots, open peer policy, no `cruse` block | Free without a card, and the kit's own choice for it. The three are design choices | Hosted Otari, the kit's default |
 
 ## 5. Quality gate, 30 December 2026
 

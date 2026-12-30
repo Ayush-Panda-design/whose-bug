@@ -2,7 +2,7 @@
 // source, so the tests, the local server and the live check cannot drift from the document.
 import { readFileSync } from "node:fs";
 
-const ROWS = { mainPage: "Main page", vaultWorker: "Vault worker script" };
+const ROWS = { mainPage: "Main page", vaultWorker: "Vault worker script", sandboxWorker: "The runtime's sandbox worker script" };
 
 export function documentedPolicies(text = readFileSync(new URL("../docs/SECURITY_MODEL.md", import.meta.url), "utf8")) {
   const policies = {};

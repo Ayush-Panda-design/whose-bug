@@ -62,7 +62,7 @@ Tested in Chrome on 30 December 2026 with throwaway sites on separate local orig
 | B19 | An MCP server on the desk's own origin runs with no consent and without `actions.execute` | Ran in Phase 1. `tools/call` reached it |
 | B20 | A desk's manifest can name a network file on a third origin, which is fetched with no consent | Ran in Phase 1 |
 
-**Recheck in Phase 1, 30 December 2026:** B1 to B17 hold on the vendored copy, including B7, B13 and B14, which had only been read. B18 to B20 are new. They are why `desks.ts` removes tools from a desk's network. In B4, `peerOrigin` is a host such as `desk.example`, not an origin.
+**Recheck in Phase 1, 30 December 2026, Google Chrome:** B1 to B17 hold on the vendored copy, including B7, B13 and B14, which had only been read. B18 to B20 are new. They are why `desks.ts` removes tools from a desk's network. In B4, `peerOrigin` is a host such as `desk.example`, not an origin.
 
 ## 4. Not verified
 

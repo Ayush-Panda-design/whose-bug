@@ -80,7 +80,7 @@ export const importRules = [
   mayImport([`${INVESTIGATION}/egress-guard.ts`], ["../vault/client.js"]),
   mayImport([`${INVESTIGATION}/limits.ts`], []),
   mayImport(["sites/main/src/case-facts.ts"], [CONTRACTS]),
-  mayImport(["sites/main/src/site-actions.ts"], ["./case-facts.js", "./investigation/report.js"]),
+  mayImport(["sites/main/src/site-actions.ts"], ["./case-facts.js", "./investigation/report.js", "./runtime/"]),
   mayImport(["sites/main/src/samples/**/*.ts"], ["./", CONTRACTS]),
   mayImport(
     ["sites/main/src/views/**/*.ts", "sites/main/src/ui/**/*.ts"],
@@ -134,7 +134,7 @@ export default defineConfig(
   {
     files: ["**/*.{js,mjs}"],
     plugins: { "@typescript-eslint": tseslint.plugin },
-    languageOptions: { globals: { process: "readonly", URL: "readonly", Buffer: "readonly" } },
+    languageOptions: { globals: { process: "readonly", URL: "readonly", Buffer: "readonly", fetch: "readonly" } },
     rules: { "no-undef": "error", "no-unused-vars": "error", "prefer-const": "error", "no-var": "error", eqeqeq: "error" },
   },
   {

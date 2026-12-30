@@ -48,6 +48,7 @@ Applied from Phase 1, not saved for the end.
 | --- | --- |
 | Main page | `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; frame-src https:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'` |
 | Vault worker script | `default-src 'none'; script-src 'self'` |
+| The runtime's sandbox worker script | `default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'`, as the kit asks |
 | Desk page | The same as the main page, with `connect-src 'self' https:` and `frame-src https:` only if its chat needs them |
 | Any `bridge/` page | As the main page, without `frame-ancestors`, because other sites must frame it |
 
