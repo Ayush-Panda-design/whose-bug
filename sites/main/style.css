@@ -24,3 +24,16 @@ section { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line)
 #agent-app .ns-header { flex-wrap: wrap; }
 #agent-app button { margin: 0; }
 @media (max-width: 720px) { .assistant-panels { grid-template-columns: minmax(0, 1fr); } }
+
+.note { color: var(--muted); }
+label { display: block; font-weight: 600; }
+textarea { display: block; width: 100%; margin: 4px 0 12px; padding: 8px; border: 1px solid var(--muted); border-radius: 4px; font: 16px/1.5 ui-monospace, monospace; }
+form button, #consent button { padding: 10px 16px; border: 1px solid var(--accent); border-radius: 4px; background: var(--accent); color: #ffffff; font: inherit; cursor: pointer; }
+form button:disabled { opacity: 0.6; cursor: default; }
+#consent { margin: 16px 0; padding: 4px 16px 16px; border: 2px solid var(--accent); border-radius: 4px; }
+#consent[hidden] { display: none; }
+#consent strong { overflow-wrap: anywhere; }
+#consent .plain { background: var(--paper); color: var(--accent); }
+#answers { padding: 0; list-style: none; }
+#events:empty::after { content: "Nothing."; color: var(--muted); }
+pre { padding: 12px; overflow-x: auto; border: 1px solid var(--line); background: #f4f6f8; font: 14px/1.5 ui-monospace, monospace; }

@@ -96,6 +96,8 @@ C1 to C13 were named in the review brief. The review found C14 to C32. C33 and C
 | 30 Dec 2026 | 1 | `case_lead` has its own `desk_rules`: the kit's `partner_rules` without the booking parts, and without reading the case brief | The kit's text makes the agent that reads desks' cards also read the visitor's words. ARCHITECTURE.md, section 5, keeps those apart | The kit's text unchanged |
 | 30 Dec 2026 | 1 | The chat panel asks no desks until Phase 4 | SECURITY_MODEL.md, section 1, has the guard scan a visitor's own words first, and the guard is Phase 4 work. Desks are asked from the page's form | Desks in the chat now, with no guard |
 | 30 Dec 2026 | 1 | Default model service: OpenRouter with `google/gemma-4-31b-it:free`. Three kit warnings are expected: link slots, open peer policy, no `cruse` block | Free without a card, and the kit's own choice for it. The three are design choices | Hosted Otari, the kit's default |
+| 30 Dec 2026 | 1 | `controller.ts` and `case-facts.ts` start in Phase 1, with only what asking a desk needs | The case needs one owner for its time limit and clean-up now, and these are the owners in ARCHITECTURE.md | The same code in `site.ts`, moved later |
+| 30 Dec 2026 | 1 | One desk for each site in a case | The runtime's consent names a host, and our reports name an origin, so two desks on one site could not be told apart | Telling them apart by slot name, which the visitor never sees |
 
 ## 5. Quality gate, 30 December 2026
 

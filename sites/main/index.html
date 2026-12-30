@@ -14,6 +14,28 @@
       <p>Find out why a webhook signature no longer matches, by asking each vendor what its product does to the body.</p>
     </header>
     <main>
+      <section aria-labelledby="desks-heading">
+        <h2 id="desks-heading">Ask a desk</h2>
+        <p>A desk is a vendor's own site that says what its product does to a webhook body. This page works with any desk, and knows none in advance.</p>
+        <form id="desks-form">
+          <label for="desk-addresses">Desk addresses, one on each line, up to four</label>
+          <textarea id="desk-addresses" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="https://desk.example.org/acme_desk"></textarea>
+          <button id="ask-desks" type="submit" disabled>Ask the desks</button>
+          <p class="note">Scripted, no AI model. No key is needed.</p>
+        </form>
+        <div id="consent" role="group" aria-labelledby="consent-heading" hidden>
+          <h3 id="consent-heading" tabindex="-1">Contact this site?</h3>
+          <p>Address: <strong id="consent-address"></strong></p>
+          <p>It gets this text, and nothing else from you: <q id="consent-text"></q></p>
+          <p class="note">Like any site you visit, it also sees your IP address.</p>
+          <button id="consent-allow" type="button">Allow once</button>
+          <button id="consent-decline" type="button" class="plain">Do not ask it</button>
+        </div>
+        <p id="desks-status" role="status" tabindex="-1"></p>
+        <ul id="answers"></ul>
+        <h3 id="events-heading">What was refused</h3>
+        <ul id="events" aria-labelledby="events-heading"></ul>
+      </section>
       <section id="assistant" aria-labelledby="assistant-heading">
         <h2 id="assistant-heading">Ask the case lead</h2>
         <p>Messages here go to the AI model service that you choose in the settings below. Never paste a signing secret or a webhook body into the chat.</p>
