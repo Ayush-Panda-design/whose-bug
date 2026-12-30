@@ -1,0 +1,5 @@
+# One line ending everywhere, so a clone on Windows equals a clone on Linux.
+* text=auto eol=lf
+
+# The official kit is checked by SHA-256. Git must never touch its bytes.
+vendor/** -text

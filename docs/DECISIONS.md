@@ -80,6 +80,11 @@ C1 to C13 were named in the review brief. The review found C14 to C32. C33 and C
 
 | Date | Phase | Decision | Reason | Alternatives |
 | --- | --- | --- | --- | --- |
+| 30 Dec 2026 | 0 | Six development packages, and no runtime package: `typescript`, `eslint`, `typescript-eslint`, `ajv`, `fast-check`, `@types/node`. Exact versions, with `ignore-scripts=true` in `.npmrc` | D6 and D7 chose them. The setting cannot be forgotten, as a flag can (T14) | Passing `--ignore-scripts` by hand |
+| 30 Dec 2026 | 0 | TypeScript 6.0.3, not 7.1.2 | typescript-eslint 8.79.0 supports versions below 6.1.0 | TypeScript 7 without typed lint rules, which would drop D6 |
+| 30 Dec 2026 | 0 | Each package compiles into its own `build/`, not one at the root | A package may only export files inside its own folder, so `@whose-bug/contracts` could not resolve | Relative imports between packages |
+| 30 Dec 2026 | 0 | `.gitattributes` stores text with LF and never converts `vendor/` | Git on Windows would rewrite the vendored files, and every checksum would fail in a clean clone | Asking each person to change their Git settings |
+| 30 Dec 2026 | 0 | `vault/worker.ts` may also import `./scan.js` | The Phase 2 prompt creates `scan.ts` as part of the worker. The table in ARCHITECTURE.md, section 3, does not list it | Leaving Phase 2 to find the lint error |
 
 ## 5. Quality gate, 30 December 2026
 
