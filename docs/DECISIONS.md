@@ -102,6 +102,7 @@ C1 to C13 were named in the review brief. The review found C14 to C32. C33 and C
 | 30 Dec 2026 | 1 | `check:live` compares every published file with the build | It catches an old or partial upload, and a host that changes files (T15) | Checking headers only |
 | 30 Dec 2026 | 1 | Gatelane moves from Netlify to its own Cloudflare Pages project. Agreed by the owner after the first live run | Netlify's free plan adds its own script to every page, the bridge too, and its upload left out `.well-known/`. REQUIREMENTS.md does not ask for separate hosting. Each project is still its own origin, so consent is still asked | Paying Netlify. Loosening `check:live`, which would hide a changed page |
 | 30 Dec 2026 | 1 | The desk address box is disabled until the chat has loaded, and `check:local` also runs with a slow chat | The judges' script, or a visitor, could type a chat message into the only box on the page. That failed 2 of 5 runs on the public site, after several runs had passed | A `data-agent-check` mark, which cannot help before the chat's own box exists |
+| 30 Dec 2026 | 1 | The owner accepted gate 1 before a real model had answered the main site | The free model was too busy for all six tries there after the fix. Every other check passed, a real model answered Gatelane, and Phase 2 uses no model | Waiting for a quieter time |
 
 ## 5. Quality gate, 30 December 2026
 

@@ -6,19 +6,19 @@ The first file a new session reads. Keep it short, and replace old entries.
 
 | | |
 | --- | --- |
-| Current phase | 1, waiting for one real model answer on the main site |
-| Branch | `phase-1-live-proof` |
+| Current phase | 2, not started. Phase 1 passed on 30 December 2026, with one item open |
+| Branch | `phase-2-engine`, from `main` |
 | Updated | 30 December 2026 |
 | Last passing checks | `npm run verify` (165 tests), `npm run e2e` (46 tests) and `npm run check:local` (each site twice, once with a slow chat), in Google Chrome on Windows. The fixed main site is public: `npm run check:live` passes without a key, and the judges' script passed 10 of 10 repeats there. The version before it failed 2 of 5 |
 | Failing | `npm run check:live` **with a key** failed twice on 30 December, after the fix was published. The judges' script says "Nothing failed, but the check couldn't make its one real model request": the free model answered 429 to all 12 tries. So no real model has answered the main site yet. One has answered Gatelane, and that report is in commit `14046d8` |
-| Next action | The owner decides whether gate 1 can pass with that open. Repeat `npm run check:live` with a key at a quieter time, in one terminal only |
+| Next action | Plan Phase 2 from `prompts/phase-2-engine.md`, and wait for the owner's approval |
 
 ## Phases
 
 | Phase | Status | Exit gate passed on | Tag |
 | --- | --- | --- | --- |
 | 0 Foundations and contracts | Passed | 30 December 2026 | `phase-0` |
-| 1 Live two-site proof | In progress | | |
+| 1 Live two-site proof | Passed, one item open | 30 December 2026 | `phase-1` |
 | 2 Verification core and vault | Not started | | |
 | 3 Desks and kit | Not started | | |
 | 4 Case controller | Not started | | |
@@ -33,7 +33,7 @@ Status is **Not started**, **In progress**, **Blocked** or **Passed**. Written c
 
 | Checkpoint | After | Status |
 | --- | --- | --- |
-| IC1 Two live sites | Phase 1 | Not run |
+| IC1 Two live sites | Phase 1 | Passed on 30 December 2026 by the owner, in a private window and on a phone. That was before the desk address box fix, which the automatic checks cover |
 | IC2 Real cards through the engine | Phases 2 and 3 | Not run |
 | IC3 Whole case live, go or cut | Phase 4 | Not run |
 | IC4 Feature freeze | Phase 6 | Not run |
@@ -49,6 +49,10 @@ Status is **Not started**, **In progress**, **Blocked** or **Passed**. Written c
 - [ ] Make the repository public before submitting
 - [ ] Optional: ask up to five people to try a sample for five minutes on 9 January
 - [ ] Optional: offer the kit to another entrant. Nothing waits for this
+
+## Open from Phase 1
+
+- [ ] **A real model has not answered the main site.** The owner accepted the gate with this open. Repeat `npm run check:live` with a key at a quieter time, in one terminal only, and at the latest before IC3. Then update A5 in REQUIREMENTS.md.
 
 ## Known limits
 
