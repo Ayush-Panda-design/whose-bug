@@ -107,16 +107,35 @@ test("another delivery, or a component that is not listed, is refused with a rea
   assert.deepEqual([...reading.points], [2]);
 });
 
-test("a Stripe-style header has no ID, so the two captures must name the same one", async () => {
+test("a Stripe-style header has no ID, so a pair must name the same one", async () => {
   const pair = (first: string, second: string): Capture[] => [
     capture("Gatelane", "entry", "signed", { deliveryId: first }), capture("Gatelane", "exit", "x", { deliveryId: second }),
   ];
   assert.equal((await read(pair("evt_9", "evt_9"), STRIPE)).provenInside, 1);
-  for (const [first, second] of [["evt_9", "evt_8"], ["", ""], ["evt_9", ""]] as const) {
+  assert.equal((await read(pair("evt_9", "evt_8"), STRIPE)).provenInside, null);
+  for (const [first, second] of [["", ""], ["evt_9", ""], ["", "evt_9"]] as const) {
     const reading = await read(pair(first, second), STRIPE);
     assert.deepEqual([reading.provenInside, reading.notComparable], [null, 1]);
   }
   assert.deepEqual(outcomes(await read([capture("Gatelane", "entry", "signed", { timestamp: "99" })], STRIPE)), ["refused capture-other-delivery"]);
+});
+
+test("without an ID in the header, a signed capture shows which ID is the right one", async () => {
+  const other = "refused capture-other-delivery";
+  const signed = capture("Gatelane", "entry", "signed", { deliveryId: "evt_9" });
+  const of = async (...captures: Capture[]): Promise<[string, string[]]> => {
+    const reading = await read(captures, STRIPE);
+    return [between(reading), outcomes(reading)];
+  };
+  // Another delivery neither shows a change nor disagrees with the signed copy.
+  assert.deepEqual(await of(signed, capture("Hostwell", "entry", "x", { deliveryId: "evt_8" })), ["Gatelane entry > application", ["valid", other]]);
+  assert.deepEqual(await of(capture("Gatelane", "entry", "x", { deliveryId: "evt_8" }), signed), ["Gatelane entry > application", [other, "valid"]]);
+  // With nothing signed, they cannot all be from this delivery, and nothing shows which one is.
+  const failing = [capture("Gatelane", "entry", "x", { deliveryId: "evt_8" }), capture("Hostwell", "exit", "y", { deliveryId: "evt_9" })];
+  assert.deepEqual(await of(...failing), ["unknown", [other, other]]);
+  // One that names nothing is no other delivery, and what is signed is this delivery under any name.
+  assert.deepEqual(await of(signed, capture("Hostwell", "entry", "x", { deliveryId: " " })), ["Gatelane entry > Hostwell entry", ["valid", "invalid"]]);
+  assert.deepEqual(await of(signed, capture("Gatelane", "exit", "signed", { deliveryId: "evt_8" })), ["Gatelane exit > application", ["valid", "valid"]]);
 });
 
 test("the order in which captures are given changes nothing but their order in the list", async () => {

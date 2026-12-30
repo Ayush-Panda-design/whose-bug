@@ -44,7 +44,7 @@ These are two formats, never one with options. Checked in the source of both off
 
 Both use the `whsec_` prefix with different keys, so a secret can look right and fail. The engine tries both key forms and names the one that works.
 
-- The default tolerance is 300 seconds, and the visitor may change it.
+- The default tolerance is 300 seconds, and the visitor may change it. With a tolerance of 0, Stripe's own library does not check the time, so the timestamp check of a Stripe-style header is then `not-evaluated`.
 - Every signature in the header is tried against every key form.
 - Asymmetric entries (`v1a`, `v2a`) return `unsupported-scheme`.
 - Signatures are compared without stopping at the first difference. This runs on the visitor's own machine, so timing attacks are not a real risk here. It is good practice, not a security claim.
@@ -74,7 +74,7 @@ These are synthetic and harsher than ordinary traffic. If nothing matches, the r
 - A capture with a valid signature clears every component before that point.
 - If an earlier capture fails and a later one is valid, the earlier tool altered its copy. That capture is set aside with the reason `capture-conflict`.
 - If two copies claim the same point and differ, neither is used.
-- **For this delivery** means the same timestamp as the header, and the same ID when the header has one. A Stripe-style header has none, so there the entry and exit captures must name the same delivery ID as each other.
+- **For this delivery** means the same timestamp as the header, and the same ID when the header has one. A Stripe-style header has none, so there the captures must name the same delivery ID as each other. If they do not, one with a valid signature shows which ID is right, and the others are refused. If none is valid, all of them are refused.
 
 ## 5. Verdict rules
 
@@ -169,6 +169,7 @@ Each figure uses 40,000 synthetic cases. They compare rules. They are **not** re
 - **Strongly supported can be wrong.** An unlisted part after X can make the same change. The report says so every time.
 - **Proven depends on the captures.** A mislabelled capture, a tool that alters only the exit copy, or a hidden part between the two capture points would mislead it. The report prints this next to the verdict.
 - **Documentation can be out of date.** A rewrite may match for a different reason.
+- **A Stripe-style header does not say which delivery it belongs to.** If the only capture is from another delivery that was sent in the same second, the engine cannot see that, and the part of the route that it names is wrong. It can never lead to Proven or Strongly supported, because both need a capture with a valid signature.
 - **A capture tool that tidies JSON can hide an earlier change.** Its copy may look intact on arrival when the body was not, and Strongly supported may then name the wrong component, even when every part is listed. Proven is not affected if the tool treats both sides alike. This is measured and published separately from V3.
 
 ## 7. Byte rules

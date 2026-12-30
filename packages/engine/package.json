@@ -12,7 +12,7 @@
     }
   },
   "scripts": {
-    "test": "tsc -b test && node --test \"build/test/**/*.test.js\""
+    "test": "tsc -b test && node --test \"build/test/**/*.test.js\" && node build/test/measure.js"
   },
   "dependencies": {
     "@whose-bug/contracts": "0.0.0"

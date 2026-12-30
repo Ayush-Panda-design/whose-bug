@@ -136,3 +136,34 @@ With 16 cases, this is an illustration and not a benchmark. Say so in the result
 ## 6. Results
 
 `evaluation/RESULTS.md` is written in Phase 7. It lists every ID above with its threshold, result and pass, fail or not run, then the known limits.
+
+### Phase 2, synthetic, measured on 30 December 2026
+
+V1: all 78 fixed cases pass. The table comes from `npm test -w packages/engine`, with generated cases only. **It compares the rules with a known truth. It says nothing about real-world accuracy.** The generator's shares, seed and numbers of cases were committed before the first run. V8 is measured in Phase 7.
+
+| ID | Measure | Cases | Result | Threshold | |
+| --- | --- | --- | --- | --- | --- |
+| V2 | Wrong Proven, honest captures | 10,000 | 0 of 1,932 | 0 | Pass |
+| V3 | Wrong Strongly supported, every part listed | 18,395 | 0 of 4,468 | 0 | Pass |
+| V4 | Wrong Strongly supported, 33% of changes by an unlisted part, visitor says complete | 20,000 | 6.7%: 308 of 4,585. 95% interval 6.0% to 7.4% | At most 7% | Pass |
+| V5 | Highest verdict without a capture | 737 | ambiguous | ambiguous | Pass |
+| V6 | Unverified bytes used or shown | 55,000 | 0 | 0 | Pass |
+| V7 | Same input, 20 runs, different result | 500 | 0 | 0 | Pass |
+| V9 | Wrong Proven, two captures with one wrong label | 5,000 | 11.7%: 135 of 1,150 | None | Measured |
+| - | Wrong Strongly supported, every part listed, 30% of tools tidy JSON | 20,000 | 0.4%: 21 of 4,869 | None | Measured |
+| - | Verdict raised by `chainComplete` or `receivedFidelity` | 5,000 | 0 | 0 | Pass |
+| - | Wrong "valid here" | 10,000 | 0 | 0 | Pass |
+| - | Wrong part of the route, exact tools | 5,000 | 0, and 7 with only a capture of another delivery in the same second | 0 | Pass |
+| - | Another promise broken, such as evidence in a result | 55,000 | 0 | 0 | Pass |
+
+- **V4 passes only narrowly.** Its 95% interval reaches above the limit, so another seed could miss it. Every wrong result there comes from an unlisted part: with every part listed, none is wrong (V3).
+- **V9:** the wrong label is the component, the tool, the delivery or the side, each a quarter of the time. 11.7% of the Proven results were then wrong. The report must say that Proven depends on the labels.
+- **The first run missed two rows.** V6 showed 9. That was a mistake in the check: the engine had set aside two copies that disagreed, as the rules say, and the check expected it to use the signed one. "Wrong part of the route" showed 18. That was a gap in the engine: it used captures that name different deliveries. They are now refused, as VERIFICATION.md, section 4 says.
+
+Verdicts reached, by kind of case (`KINDS` in `packages/engine/test/generator.ts`):
+
+- listed: proven 22.5%, strongly-supported 3.8%, ambiguous 44.6%, not-proven 13.0%, not-reproduced 16.1%
+- honest: proven 16.2%, strongly-supported 2.1%, ambiguous 49.7%, not-proven 18.0%, not-reproduced 14.0%
+- unlisted: strongly-supported 22.9%, ambiguous 77.1%
+- tidied: strongly-supported 24.3%, ambiguous 75.7%
+- mislabelled: proven 23.0%, ambiguous 50.0%, not-proven 13.0%, not-reproduced 14.0%

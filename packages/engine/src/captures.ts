@@ -46,6 +46,13 @@ function refusal(capture: Capture, component: number, headers: readonly Delivery
   return thisDelivery ? null : "capture-other-delivery";
 }
 
+/**
+ * The IDs on these captures. A Stripe-style header has no ID to compare them with. There a signed
+ * capture shows the right one. Without one, captures that name different deliveries prove nothing.
+ */
+const namedDeliveries = (captures: readonly Placed[]): ReadonlySet<string> =>
+  new Set(captures.map(({ capture }) => capture.deliveryId.trim()).filter((id) => id !== ""));
+
 /** One tool that treats both sides alike, and one delivery. An empty label or ID names nothing. */
 function comparable(entry: Capture, exit: Capture): boolean {
   const same = (a: string, b: string): boolean => a.trim() !== "" && a.trim() === b.trim();
@@ -73,15 +80,19 @@ export async function readCaptures(captures: readonly Capture[], components: rea
     placed.push({ index, point: capture.side === "entry" ? entryOf(component) : exitOf(component), capture, body });
   }
 
-  const setAside = (when: (each: Placed) => boolean, reason: ReasonCode): void => {
+  const takeAway = (outcome: "refused" | "set-aside", reason: ReasonCode, when: (each: Placed) => boolean): void => {
     // Decided for all of them before any is taken away.
     const out = new Set(placed.filter(when));
-    for (const { index } of out) reject(index, "set-aside", reason);
+    for (const { index } of out) reject(index, outcome, reason);
     placed = placed.filter((each) => !out.has(each));
   };
-  setAside(({ point, capture }) => placed.some((other) => other.point === point && !sameBytes(other.capture.bytes, capture.bytes)), "capture-disagreement");
+  const named = namedDeliveries(placed);
+  const signedNames = namedDeliveries(placed.filter(({ body }) => body));
+  takeAway("refused", "capture-other-delivery", ({ capture: { deliveryId } }) =>
+    deliveryId.trim() !== "" && (signedNames.size > 0 ? !signedNames.has(deliveryId.trim()) : named.size > 1));
+  takeAway("set-aside", "capture-disagreement", ({ point, capture }) => placed.some((other) => other.point === point && !sameBytes(other.capture.bytes, capture.bytes)));
   const intactAt = Math.max(SENDER, ...placed.filter(({ body }) => body).map(({ point }) => point));
-  setAside(({ point, body }) => !body && point < intactAt, "capture-conflict");
+  takeAway("set-aside", "capture-conflict", ({ point, body }) => !body && point < intactAt);
 
   placed.sort((a, b) => a.point - b.point || a.index - b.index);
   const changedAt = placed.find(({ body }) => !body)?.point ?? entryOf(components.length);
