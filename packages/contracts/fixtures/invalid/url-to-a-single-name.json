@@ -1,0 +1,27 @@
+{
+  "why": "Would open a machine on the visitor's own network.",
+  "code": "bad-url",
+  "path": "/signing/source/url",
+  "schemaAccepts": true,
+  "card": {
+    "card": "behaviour-card/0.1",
+    "vendor": "Paylark",
+    "product": "Payment events",
+    "product_version": "2026-11",
+    "reviewed": "2026-12-30",
+    "role": "sender",
+    "signing": {
+      "scheme": "standard-webhooks.v1",
+      "body_format": "json.compact",
+      "source": {
+        "url": "https://router/docs",
+        "quote": "Events are serialised without spaces and signed with the Standard Webhooks v1 scheme."
+      }
+    },
+    "settings": [],
+    "behaviours": [],
+    "not_documented": [
+      "Body format of test events"
+    ]
+  }
+}

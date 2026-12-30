@@ -65,7 +65,28 @@ Accepted: both examples, an `x-` extension, and an unknown rewrite name. Refused
 | `bad-url` | Parses, uses `https`, has no user name, password or port, and names a public host |
 | `not-plain` | Plain objects and arrays only. `__proto__`, `constructor` and `prototype` are refused as keys |
 
-The validator returns `{ ok: true, card }`, a new frozen object holding only known fields, or `{ ok: false, code, path }`. It never returns the refused value.
+A broken schema rule has one of these codes:
+
+| Code | Rule |
+| --- | --- |
+| `unsupported-version` | `card` names another version, such as `behaviour-card/0.2`. Nothing else in the card is read |
+| `missing-field` | A required field is absent |
+| `unknown-field` | A field that the schema does not list. Only the top level may have `x-` fields |
+| `wrong-type` | Text, a list, an object or `null` where the schema wants another |
+| `bad-value` | The right type, but a value, length or count that the schema refuses |
+
+What the limits mean exactly:
+
+- 32 KB is 32,768 bytes of the card written as JSON without spaces, in UTF-8.
+- The card is level 1. Each object or list inside another adds one.
+- Text length counts code points, as JSON Schema does, so an emoji such as 😀 is one.
+- `x-` fields count towards the size, depth and key rules. Their text is not checked, because they are left out of the result and never shown.
+- `bad-text` also refuses the joiners and invisible selectors that some emoji, Persian and Indic words use. A desk writes those texts without them.
+- `bad-url` uses the same check as a pasted desk address, in `address.ts`. It refuses a written port even when it is 443, and a dot at the end of the host.
+
+The rules run in this order: `not-plain` and `too-large`, then the schema's rules, then the others. The caller passes in the current time, so one card and one time always give one result.
+
+The validator returns `{ ok: true, card }`, a new frozen object holding only known fields, or `{ ok: false, code, path }`. `path` is a JSON Pointer such as `/behaviours/0/source/url`. It never contains a name that the card made up. The validator never returns the refused value, never runs code from the card and never throws because of one.
 
 ## 4. How the page treats each kind of card
 

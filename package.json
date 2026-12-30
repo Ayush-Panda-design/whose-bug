@@ -1,0 +1,30 @@
+{
+  "name": "whose-bug",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Finds out why a webhook signature no longer matches, and what the evidence says about where the body changed.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "workspaces": [
+    "packages/*",
+    "sites/*"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -b",
+    "lint": "eslint . --max-warnings 0",
+    "test": "npm run build && node --test \"packages/*/build/test/**/*.test.js\" \"scripts/test/**/*.test.mjs\"",
+    "verify": "node scripts/verify-vendor.mjs && npm run typecheck && npm run lint && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "ajv": "8.21.0",
+    "eslint": "10.17.0",
+    "fast-check": "5.0.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0"
+  }
+}

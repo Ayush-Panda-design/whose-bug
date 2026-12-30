@@ -1,0 +1,565 @@
+{
+  "why": "One behaviour over the limit.",
+  "code": "bad-value",
+  "path": "/behaviours",
+  "schemaAccepts": false,
+  "card": {
+    "card": "behaviour-card/0.1",
+    "vendor": "Gatelane",
+    "product": "Edge gateway",
+    "product_version": "2026.12",
+    "reviewed": "2026-12-30",
+    "role": "gateway",
+    "signing": null,
+    "settings": [
+      {
+        "name": "body_logging",
+        "label": "Body logging",
+        "values": [
+          "on",
+          "off"
+        ],
+        "default": "off",
+        "where_to_check": "Routes, then your route, then Logging."
+      }
+    ],
+    "behaviours": [
+      {
+        "id": "b0",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b1",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b2",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b3",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b4",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b5",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b6",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b7",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b8",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b9",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b10",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b11",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b12",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b13",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b14",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b15",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b16",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b17",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b18",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b19",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b20",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b21",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b22",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b23",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b24",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b25",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b26",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b27",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b28",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b29",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b30",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b31",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b32",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b33",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b34",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b35",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b36",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b37",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b38",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b39",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      },
+      {
+        "id": "b40",
+        "summary": "Rewrites JSON bodies when body logging is on.",
+        "when": {
+          "setting": "body_logging",
+          "equals": "on"
+        },
+        "rewrite": "json.spaced-ascii",
+        "source": {
+          "url": "https://gatelane.example/docs/logging#bodies",
+          "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+        }
+      }
+    ],
+    "not_documented": [
+      "Header order"
+    ]
+  }
+}

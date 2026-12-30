@@ -4,21 +4,26 @@ Read on 30 December 2026 from the [rules](https://cognizant-agenticweb.devpost.c
 
 ## 1. Confirmed requirements
 
-| ID | Requirement | Where we meet it |
-| --- | --- | --- |
-| R1 | Agents run in the visitor's browser. A chat that runs on our server fails | No backend |
-| R2 | The network uses the Neuro SAN data model, published as resolved JSON | Built by the kit's `build_network.mjs` |
-| R3 | `agent-manifest.json` and the network file are readable from other sites | `Access-Control-Allow-Origin: *` |
-| R4 | A caller fetches a partner's manifest and network, then runs it locally | Official runtime |
-| R5 | Consent before each contact with another origin | `onConsent`, never bypassed |
-| R6 | Partners work without publisher-specific code (specification, section 6) | Open contract, pasted addresses |
-| R7 | Agents are grounded by MCP or a registered site action | Shared read action |
-| R8 | The site passes `check_site.mjs`, stage one of judging | Every phase from 1 |
-| R9 | Public URL, English description, screenshots | Phase 8 |
-| R10 | Public YouTube video under two minutes, showing the project running and explained by the entrant, with no third-party trademarks | Phase 8 |
-| R11 | New, or significantly updated after 11 November 2026 | New |
-| R12 | Free to use, without restriction, until judging ends on 18 January 2027 | Static hosts |
-| R13 | The entry is the entrant's own original work, and the entrant owns it | One person builds everything. The kit and runtime keep their licence |
+| ID | Requirement | Where we meet it | Confirmed on, and where |
+| --- | --- | --- | --- |
+| R1 | Agents run in the visitor's browser. A chat that runs on our server fails | No backend | 30 Dec 2026. Specification 3 and 3.1. Check rule P1: “A chat that runs on the site's own server FAILs” |
+| R2 | The network uses the Neuro SAN data model, published as resolved JSON | Built by the kit's `build_network.mjs` | 30 Dec 2026. Specification 2. JSON is allowed as a fully resolved form of HOCON |
+| R3 | `agent-manifest.json` and the network file are readable from other sites | `Access-Control-Allow-Origin: *` | 30 Dec 2026. Specification 3.2 and 3.3. Check rule M2 |
+| R4 | A caller fetches a partner's manifest and network, then runs it locally | Official runtime | 30 Dec 2026. Specification 3.2 |
+| R5 | Consent before each contact with another origin | `onConsent`, never bypassed | 30 Dec 2026. Specification 3.2, item 4, and section 5 |
+| R6 | Partners work without publisher-specific code (specification, section 6) | Open contract, pasted addresses | 30 Dec 2026. Specification 6 |
+| R7 | Agents are grounded by MCP or a registered site action | Shared read action | 30 Dec 2026. Specification 6. Check rules N10 and P3 |
+| R8 | The site passes `check_site.mjs`, stage one of judging | Every phase from 1 | 30 Dec 2026. Rules 6, Stage One. The check guide says it tests the Stage 1 criteria |
+| R9 | Public URL, English description, screenshots | Phase 8 | 30 Dec 2026. Rules 4, Submission and Language Requirements |
+| R10 | Public YouTube video under two minutes, showing the project running and explained by the entrant, with no third-party trademarks | Phase 8 | 30 Dec 2026. Rules 4, Submission Requirements |
+| R11 | New, or significantly updated after 11 November 2026 | New | 30 Dec 2026. Rules 4, New & Existing |
+| R12 | Free to use, without restriction, until judging ends on 18 January 2027 at 5:00 pm Pacific, which is **19 January, 6:30 am IST** | Static hosts | 30 Dec 2026. Rules 1 and 4, Testing |
+| R13 | The entry is the entrant's own original work, and the entrant owns it | One person builds everything. The kit and runtime keep their licence | 30 Dec 2026. Rules 4, Submission ownership and Intellectual Property |
+
+**Recheck, 30 December 2026:** all 13 rows were compared with the live rules, the specification and the check guide. No row changed. Two notes:
+
+- The rules name the specification “as of the start of the Submission Period”. That was profile 0.2. Profile 0.3 differs only in its version line, repaired links and typing errors, so nothing here depends on which one is read.
+- The official repository was still at `7d00d2b`.
 
 **Deadline:** 11 January 2027, 8:00 am Pacific, 9:30 pm IST. **Stage two:** four equal criteria: technological implementation, design, potential impact and quality of the idea.
 

@@ -80,6 +80,12 @@ C1 to C13 were named in the review brief. The review found C14 to C32. C33 and C
 
 | Date | Phase | Decision | Reason | Alternatives |
 | --- | --- | --- | --- | --- |
+| 30 Dec 2026 | 0 | Six development packages, and no runtime package: `typescript`, `eslint`, `typescript-eslint`, `ajv`, `fast-check`, `@types/node`. Exact versions, with `ignore-scripts=true` in `.npmrc` | D6 and D7 chose them. The setting cannot be forgotten, as a flag can (T14) | Passing `--ignore-scripts` by hand |
+| 30 Dec 2026 | 0 | TypeScript 6.0.3, not 7.1.2 | typescript-eslint 8.79.0 supports versions below 6.1.0 | TypeScript 7 without typed lint rules, which would drop D6 |
+| 30 Dec 2026 | 0 | Each package compiles into its own `build/`, not one at the root | A package may only export files inside its own folder, so `@whose-bug/contracts` could not resolve | Relative imports between packages |
+| 30 Dec 2026 | 0 | `.gitattributes` stores text with LF and never converts `vendor/` | Git on Windows would rewrite the vendored files, and every checksum would fail in a clean clone | Asking each person to change their Git settings |
+| 30 Dec 2026 | 0 | `vault/worker.ts` may also import `./scan.js` | The Phase 2 prompt creates `scan.ts` as part of the worker. The table in ARCHITECTURE.md, section 3, does not list it | Leaving Phase 2 to find the lint error |
+| 30 Dec 2026 | 0 | The kit is vendored at `vendor/skills/agentify-website/`, not `vendor/agentify-website/` | `conformance/site_check.mjs` imports `../skills/agentify-website/runtime/remote.js`. With the first path it stops with `ERR_MODULE_NOT_FOUND`. The Phase 0 and Phase 1 prompts are corrected | Patching the official check, which is forbidden |
 
 ## 5. Quality gate, 30 December 2026
 
@@ -97,3 +103,7 @@ C1 to C13 were named in the review brief. The review found C14 to C32. C33 and C
 | 8 | Can a new session continue without memory? | **Yes, as far as documents can show** | Paths, commands, sections and order were checked by script. Phase 0 is the first real test |
 | 9 | Can it be finished in time? | **Yes, but it is tight** | 55 to 71 hours in 11 days, with one spare day and a cut list |
 | 10 | Is it better than asking a chat assistant? | **Not shown yet** | The comparison runs on 9 and 10 January. No claim before then |
+| 30 Dec 2026 | 0 | Both example cards are now `"reviewed": "2026-12-30"`, not `2027-01-03` | The `bad-date` rule refused them until 2 January, and Phase 1 starts before that | Loosening the rule |
+| 30 Dec 2026 | 0 | Five codes for broken schema rules, and exact meanings for the limits, in API_CONTRACTS.md, section 3 | The document named codes only for the rules beyond the schema | One code for every schema failure, which would not help a desk's author |
+| 30 Dec 2026 | 0 | In `messages.ts`, the engine's result, reason, next-step and key-form types are parameters | The vault's replies use them, but contracts may import nothing and Phase 2 defines them. No code is invented here | Moving `CaseResult` into contracts |
+| 30 Dec 2026 | 0 | The address check refuses a written port even when it is 443, a dot at the end of a public host, and some names beyond T9, such as `.test` and `.corp` | `desk.example.org.` is another origin for the same site, so it could pose as a second desk. The other names are never public | Refusing only the names that T9 lists |
