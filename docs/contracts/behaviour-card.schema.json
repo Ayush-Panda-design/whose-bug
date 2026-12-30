@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "behaviour-card/0.1",
+  "title": "Behaviour card 0.1",
+  "description": "What one product documents about how it treats a webhook request. Rules this schema cannot express are listed in docs/API_CONTRACTS.md, section 3.",
+  "type": "object",
+  "additionalProperties": false,
+  "patternProperties": { "^x-[a-z0-9-]{1,40}$": { "description": "Extension. Ignored and never shown." } },
+  "required": ["card", "vendor", "product", "product_version", "reviewed", "role", "settings", "behaviours", "not_documented"],
+  "properties": {
+    "card": { "const": "behaviour-card/0.1" },
+    "vendor": { "$ref": "#/$defs/label" },
+    "product": { "$ref": "#/$defs/label" },
+    "product_version": { "$ref": "#/$defs/label" },
+    "reviewed": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "role": { "enum": ["sender", "gateway", "host", "other"] },
+    "signing": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["scheme", "body_format", "source"],
+          "properties": {
+            "scheme": { "$ref": "#/$defs/name" },
+            "body_format": { "$ref": "#/$defs/name" },
+            "source": { "$ref": "#/$defs/source" }
+          }
+        }
+      ]
+    },
+    "settings": {
+      "type": "array", "maxItems": 20,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["name", "label", "values", "where_to_check"],
+        "properties": {
+          "name": { "$ref": "#/$defs/setting" },
+          "label": { "$ref": "#/$defs/label" },
+          "values": { "type": "array", "minItems": 2, "maxItems": 8, "uniqueItems": true, "items": { "$ref": "#/$defs/value" } },
+          "default": { "$ref": "#/$defs/value" },
+          "where_to_check": { "$ref": "#/$defs/sentence" }
+        }
+      }
+    },
+    "behaviours": {
+      "type": "array", "maxItems": 40,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "summary", "when", "rewrite", "source"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,39}$" },
+          "summary": { "$ref": "#/$defs/sentence" },
+          "when": {
+            "oneOf": [
+              { "const": "always" },
+              {
+                "type": "object", "additionalProperties": false,
+                "required": ["setting", "equals"],
+                "properties": { "setting": { "$ref": "#/$defs/setting" }, "equals": { "$ref": "#/$defs/value" } }
+              }
+            ]
+          },
+          "rewrite": { "oneOf": [ { "type": "null" }, { "$ref": "#/$defs/name" } ] },
+          "source": { "$ref": "#/$defs/source" }
+        }
+      }
+    },
+    "not_documented": { "type": "array", "maxItems": 20, "items": { "$ref": "#/$defs/label" } }
+  },
+  "$defs": {
+    "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "sentence": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "name": { "type": "string", "pattern": "^[a-z][a-z0-9.-]{0,59}$" },
+    "setting": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,39}$" },
+    "value": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,39}$" },
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["url", "quote"],
+      "properties": {
+        "url": { "type": "string", "pattern": "^https://[^\\s]+$", "maxLength": 300 },
+        "quote": { "$ref": "#/$defs/sentence" }
+      }
+    }
+  }
+}

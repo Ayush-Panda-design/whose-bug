@@ -1,0 +1,99 @@
+# Decision log
+
+Newest entries go at the end of each table. Do not edit an old entry. Add a new one that replaces it.
+
+## 1. What the review looked at
+
+Version 1 of the planning pack: a blueprint, a roadmap, a running guide and nine prompts. **There was no repository, and no `CLAUDE.md`, architecture document, decision log or phase status.** Version 1 only told Phase 0 to write them. They now exist, so Phase 0 checks them instead of inventing them.
+
+| Version 1 | Now | Why |
+| --- | --- | --- |
+| `BLUEPRINT.md`, 13 sections | Product parts stay. The rest moved to `REQUIREMENTS`, `ARCHITECTURE`, `VERIFICATION`, `API_CONTRACTS`, `SECURITY_MODEL` | One owner for each fact |
+| `ROADMAP.md`, with every phase in full, and nine prompts that repeated it | The roadmap keeps order, dates, gates, risks and cuts. Each phase is defined once, in its prompt | The two copies would drift |
+| `RUNNING.md` | `RUNBOOK.md`. Tests and thresholds moved to `TESTING_STRATEGY`, risks to `ROADMAP` | Same |
+| Planned `PROJECT_CONTEXT.md` | Dropped | The blueprint already holds it |
+| Planned `IMPLEMENTATION_PLAN.md` | Dropped | The roadmap already holds it |
+
+Nothing else was removed.
+
+## 2. Corrections to version 1
+
+C1 to C13 were named in the review brief. The review found C14 to C32. C33 and C34 came after it, when the owner chose to work alone.
+
+| ID | Original assumption | Problem | Revised decision | Reason | Impact | Tests |
+| --- | --- | --- | --- | --- | --- | --- |
+| C1 | Phase 0 writes "eight documents" | It listed nine | Documents ship with the pack. The table in `CLAUDE.md` is the only list | A count goes stale | Phase 0 is shorter | Link check in Phase 0 |
+| C2 | The engine gets secrets in `CaseInput` | Breaks the vault rule | The engine runs inside the vault worker and gets a yes or no function | The secret never leaves its owner | New worker, no secret field | Type test. `exportKey` refused |
+| C3 | "Proven" covers both a component and a configuration | Readers would think a vendor was proven at fault | Three kinds: configuration, timing, component. Each has its own evidence and wording | They answer different questions | `kind` in results | Fixtures for each kind |
+| C4 | Standard Webhooks and "timestamp plus body" are two layouts of one check | Different content, encoding, headers and key. Both use `whsec_` | Two separate schemes, with both key forms tried | Checked in both libraries' source | `signature.ts` has two readers | Official test vectors. Prefix trap fixtures |
+| C5 | Recovery "tries simple reversals" | It could be read as a guess | A candidate exists only if its HMAC matches | A wrong guess would accuse someone | Limits of 64 candidates, two steps | V6 |
+| C6 | `chainComplete` and `capturedBeforeParsing` are true or false | Undefined, uncheckable, and they raised a verdict | `yes`, `no`, `unsure`, and `raw`, `parsed`, `unknown`. Both can only lower a verdict | Visitors cannot know this for certain | New input rules | Fixtures for every value |
+| C7 | Engine input includes "components with their cards" | Raw cards might bypass receipts | Engine takes only `Statement`, made in one module from a validated receipt | One route is easy to test | `statements.ts` | Hostile desk suite |
+| C8 | "Paste any address" joins a desk | It never said how, or what stops hardcoding | Seven steps in ARCHITECTURE, section 7. Settings come from the card | Real openness needs no vendor knowledge | Setup screen changes | I2: address absent from the build |
+| C9 | Behaviour tested on a copy of the kit | The vendored copy could differ | `runtime-contract.spec.ts` repeats every row of REQUIREMENTS, section 3, in Phase 1 | The design rests on them | One new test file | The file itself |
+| C10 | Host features taken from search extracts | Not checked | Listed as A1 to A4. `check:live` tests headers and framing | A missing header breaks the vault promise | Phase 1 gate | `check:live` |
+| C11 | Outside developer asked during Phases 0 and 7 | They would see the kit on 5 January at the earliest | Ask today. Kit alpha after Phase 1 | Their time is the risk | Dates in RUNBOOK, section 2 | I3, I4 |
+| C12 | Ten screens | Too many for the time | Five experiences on one page | The evidence view matters most | Fewer view files | U1, U3 |
+| C13 | Evaluation tests only the product | Does not show it beats a chat assistant | Five-system comparison, fixed first | The review requires proof | `evaluation/baseline/` | TESTING_STRATEGY, section 5 |
+| C14 | Strongly supported needs a unique match and a visitor's "complete" | Wrong up to 18% in simulation | Also needs proof that the body was intact on arrival | 5.3% in the same test | Fewer named components | V3, V4 |
+| C15 | Two captures prove a component | Wrong up to 26% if logging tools re-serialise | One tool, and its entry copy must have a valid signature | That shows the tool keeps bytes. 0% in the same test | Capture has a tool label | V2 |
+| C16 | Visitors confirm settings before desks answer | Only works for vendors that the site knows | Settings are asked after cards arrive, from the cards | Otherwise open joining is false | New `confirming` state | I2 |
+| C17 | Timestamps compare with the current time | Every saved request would look expired | Compare with `receivedAt`, or `not-evaluated` | Investigations happen later | New input | Fixtures for old captures |
+| C18 | Content policy added in Phase 6 | Late surprises, and an unsafe product until then | Applied in Phase 1. Already tested with the runtime | It shapes the design | `_headers` from the start | Every browser test runs under it |
+| C19 | Run `check_site.mjs --help` | That option does not exist | Run it with no address and expect the usage text | Checked | Phase 0 test | Smoke test |
+| C20 | `check:links` and `evaluate` just exist | No phase created them | Each command has a phase in `CLAUDE.md` | A session would fail or fake it | Tasks in 7 and 8 | Consistency check |
+| C21 | Vocabulary in Phase 2, validator in Phase 3 | The two phases needed each other | Contracts package in Phase 0 | Lets 1, 2 and 3 share it | Phase 0 grows by an hour | Contract tests |
+| C22 | Export may include hashes | A guessable body can be found from its hash | No hash in exports | Evidence must not leave | Export format | S1 |
+| C23 | Stop ends the run | The runtime has no cancel call | Stop blocks new requests and ignores late results. The page says a sent request may finish | Do not promise what we cannot do | Guard and case ID | Stop test |
+| C24 | Any desk may be called after consent | A desk can lead to a further site † | Only origins chosen in this case. Never `always` | Visitors agree to one desk | `consent.ts` | `leads-to-another-site` |
+| C25 | Desk links are temporary | The runtime saves them on disk and reuses them † | Delete them after each run | Old desks could appear in a new case | `desks.ts` | Storage test |
+| C26 | Workspace packages work in the browser | Browsers cannot resolve bare names, and import maps do not reach workers | Build step rewrites two names | Smallest fix without a bundler | `build.mjs` | Build fails on a bare import |
+| C27 | "Phase N of 8" | 0 to 8 is nine phases | "Phase N. Nine phases, numbered 0 to 8" | Plain counting | All prompts | Consistency check |
+| C28 | The model must call the checks | It may skip them | The controller always runs the engine | The model must not control the result | `controller.ts` | S3, skipped-tool test |
+| C29 | "Tab memory only" keeps a secret safe | Extensions, page flaws and the host remain | Limits stated on the page and in SECURITY_MODEL, section 3 | Honest | Text beside the field | Copy review |
+| C30 | Browser tests can use `waitForFunction` | It needs `eval`, which the policy blocks † | Use locators and `expect.poll` | Keeps the policy on in tests | Test style | All browser tests |
+| C31 | Valid signature was an unnamed outcome | Four verdicts could not express it | Case status `not-reproduced` | Nothing failed, so nothing to accuse | Result type | Fixture |
+| C32 | Card digest, duplicates and changes were untreated | Two reads could give two results | First card is frozen by digest. A change drops both | Prefer no statement | `statements.ts` | `changes-card` |
+| C33 | Another person must publish a desk (C11, and version 1) | The rules do not ask for it, and it made Phase 7 wait for a stranger | Replaces C11. One person builds everything. A fourth desk from the kit, three strangers' sites, and an outside desk only as a bonus | The owner works alone. The rules allow it | Phases 1, 3 and 7, RUNBOOK section 2, the demo | I3, I4. I7 is a bonus |
+| C34 | Any site can be pasted safely | A stranger's site with an action that changes something held the case past 30 seconds † | During a case, refuse every action on another site except `get_behaviour_card` | We must not change other people's sites, or hang | `receipts.ts` | B17, `offers-write-action` |
+
+† Seen in the test build on 30 December 2026.
+
+## 3. Standing decisions
+
+| ID | Decision | Rejected | Reason |
+| --- | --- | --- | --- |
+| D1 | No backend | FastAPI, Node, serverless | A chat on our own server fails the challenge's check |
+| D2 | No RAG | Embeddings, vector and hybrid search | Each desk has 10 to 20 behaviours. Exact cards are testable. Search results are not |
+| D3 | No agent framework | LangGraph, LangChain | The official runtime already runs the agents, and judging tests that runtime |
+| D4 | No UI framework or bundler | React, Vite, Next.js | The runtime loads `site-actions.js` by address and must share its module copy. Five views do not need one |
+| D5 | Dedicated worker for the vault | A module with an import rule. A second origin | A module is only a convention. A second origin costs a host and a day |
+| D6 | typescript-eslint | Custom scripts only | Missed promises are the likeliest bug in the controller, and it also enforces the import table |
+| D7 | Hand-written validator, Ajv in tests | Shipping Ajv | Less code on a page with a secret. Contract tests catch drift |
+| D8 | One repository, separate hosts | One repository per desk | Four pipelines in 12 days. A fourth desk from the kit, unknown to the main site, shows open joining |
+| D9 | No-key mode by default | Asking for a key first | Judges may not have one |
+| D10 | Card `0.1` is refused outright if invalid | Reading the valid parts | A partial card could hide the part that matters |
+| D11 | Fictional vendors | Real names | We cannot speak for real vendors, and the video may not show trademarks |
+| D12 | No fuzzing service, bundle analyser, visual regression tool or coverage target | All four | Little value in 12 days. fast-check covers generated input |
+
+## 4. Entries during the build
+
+| Date | Phase | Decision | Reason | Alternatives |
+| --- | --- | --- | --- | --- |
+
+## 5. Quality gate, 30 December 2026
+
+**Result: ready to start building. Not production-ready.** Two answers are "not shown", and one is a limit that cannot be removed.
+
+| # | Question | Answer | Basis, and what is left |
+| --- | --- | --- | --- |
+| 1 | Can an independent developer publish a compatible desk from the contract alone? | **Not shown, and may stay so** | The owner works alone. A session that sees only the kit will try it (I3). That tests the instructions, not another person. The entry must not claim more |
+| 2 | Can the main site use that desk with no vendor-specific code? | **Yes, by design** | Joining worked in the test build. Settings from cards (C16) are new and are tested in Phase 4 |
+| 3 | Can a hostile desk influence the model without changing the verdict? | **Yes, by design** | The engine has no route for text. A false card can still affect a verdict within T3's limits |
+| 4 | Can evidence leak through a documented path? | **None known, by design** | The worker, key and guard controls worked in the test build. The leak suite must confirm the real one. SECURITY_MODEL.md, section 3, lists what stays exposed |
+| 5 | Can the engine name the wrong component? | **Yes, sometimes** | Strongly supported was wrong in 5.3% of harsh synthetic cases. Proven was wrong in none, but a mislabelled capture can mislead it. The page says both |
+| 6 | Can it recover from a failed or slow desk? | **Yes, by design** | Silent, oversized and refused desks kept the other cards in the test build |
+| 7 | Can tests reproduce all four verdicts? | **Yes, by design** | Fixed inputs, no clock and no randomness. Written in Phase 2 |
+| 8 | Can a new session continue without memory? | **Yes, as far as documents can show** | Paths, commands, sections and order were checked by script. Phase 0 is the first real test |
+| 9 | Can it be finished in time? | **Yes, but it is tight** | 55 to 71 hours in 11 days, with one spare day and a cut list |
+| 10 | Is it better than asking a chat assistant? | **Not shown yet** | The comparison runs on 9 and 10 January. No claim before then |
