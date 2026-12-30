@@ -12,8 +12,10 @@ export function documentedPolicies(text = readFileSync(new URL("../docs/SECURITY
     if (!policy) throw new Error(`docs/SECURITY_MODEL.md, section 4, has no policy for "${label}"`);
     policies[key] = policy;
   }
-  const withoutAncestors = policies.mainPage.split("; ").filter((part) => !part.startsWith("frame-ancestors"));
-  return { ...policies, bridge: withoutAncestors.join("; ") };
+  // The table defines these two by what they leave out of the main page's policy. No desk of
+  // ours calls another site, so its page needs no frames.
+  const without = (directive) => policies.mainPage.split("; ").filter((part) => !part.startsWith(directive)).join("; ");
+  return { ...policies, deskPage: without("frame-src"), bridge: without("frame-ancestors") };
 }
 
 /**

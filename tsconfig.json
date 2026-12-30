@@ -4,6 +4,7 @@
     { "path": "packages/contracts" },
     { "path": "packages/contracts/test" },
     { "path": "sites/main" },
+    { "path": "sites/gatelane" },
     { "path": "tests/e2e" }
   ]
 }

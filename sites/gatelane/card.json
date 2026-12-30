@@ -1,0 +1,31 @@
+{
+  "card": "behaviour-card/0.1",
+  "vendor": "Gatelane",
+  "product": "Edge gateway",
+  "product_version": "2026.12",
+  "reviewed": "2026-12-30",
+  "role": "gateway",
+  "signing": null,
+  "settings": [
+    {
+      "name": "body_logging",
+      "label": "Body logging",
+      "values": ["on", "off"],
+      "default": "off",
+      "where_to_check": "Routes, then your route, then Logging."
+    }
+  ],
+  "behaviours": [
+    {
+      "id": "body-logging",
+      "summary": "Rewrites JSON bodies when body logging is on.",
+      "when": { "setting": "body_logging", "equals": "on" },
+      "rewrite": "json.spaced-ascii",
+      "source": {
+        "url": "https://whose-bug-gatelane.netlify.app/docs.html#bodies",
+        "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
+      }
+    }
+  ],
+  "not_documented": ["Header order"]
+}
