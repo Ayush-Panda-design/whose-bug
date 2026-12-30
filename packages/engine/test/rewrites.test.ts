@@ -5,6 +5,7 @@ import { REWRITES } from "@whose-bug/contracts";
 import type { RewriteName } from "@whose-bug/contracts";
 import { STYLES, addBom, applyRewrite, lfToCrlf, rebuild } from "@whose-bug/engine";
 import type { StyleName } from "@whose-bug/engine";
+import { BODY, JSON_REWRITES, TEXT_REWRITES } from "./fixtures/rewrites.js";
 import { bytes, text } from "./sign.js";
 
 const change = (name: RewriteName, source: string): string | null => {
@@ -12,19 +13,7 @@ const change = (name: RewriteName, source: string): string | null => {
   return out && text(out);
 };
 
-/** One body with something for every rewrite to do. Every expected line below was written by hand. */
-const BODY = String.raw`{ "b" : 1.50,"a":"caf\u00e9 / \/ é","10":null, "9":[1e2 ,null,{"z":null,"B":-0}],"a":"\ud83d\ude00","n":12345678901234567890 }` + "\n";
-
-const EXPECTED: Readonly<Record<Extract<RewriteName, `json.${string}`>, string>> = {
-  "json.compact": '{"b":1.50,"a":"café / / é","10":null,"9":[1e2,null,{"z":null,"B":-0}],"a":"😀","n":12345678901234567890}',
-  "json.spaced": '{"b": 1.50, "a": "café / / é", "10": null, "9": [1e2, null, {"z": null, "B": -0}], "a": "😀", "n": 12345678901234567890}',
-  "json.spaced-ascii": String.raw`{"b": 1.50, "a": "caf\u00e9 / / \u00e9", "10": null, "9": [1e2, null, {"z": null, "B": -0}], "a": "\ud83d\ude00", "n": 12345678901234567890}`,
-  "json.js-roundtrip": '{"9":[100,null,{"z":null,"B":0}],"10":null,"b":1.5,"a":"😀","n":12345678901234567000}',
-  "json.sorted-keys": '{"10":null,"9":[1e2,null,{"B":-0,"z":null}],"a":"café / / é","a":"😀","b":1.50,"n":12345678901234567890}',
-  "json.drop-nulls": '{"b":1.50,"a":"café / / é","9":[1e2,null,{"B":-0}],"a":"😀","n":12345678901234567890}',
-};
-
-for (const [name, expected] of Object.entries(EXPECTED) as [RewriteName, string][]) {
+for (const [name, expected] of Object.entries(JSON_REWRITES) as [RewriteName, string][]) {
   test(`${name} gives the bytes written by hand`, () => {
     assert.equal(change(name, BODY), expected);
     // Doing it twice changes nothing more.
@@ -33,15 +22,7 @@ for (const [name, expected] of Object.entries(EXPECTED) as [RewriteName, string]
 }
 
 test("the text rewrites change exactly one thing", () => {
-  assert.equal(change("text.add-trailing-newline", "a"), "a\n");
-  assert.equal(change("text.add-trailing-newline", "a\n"), "a\n\n");
-  assert.equal(change("text.strip-trailing-newline", "a\n\n"), "a\n");
-  assert.equal(change("text.strip-trailing-newline", "a\r\n"), "a");
-  assert.equal(change("text.strip-trailing-newline", "a\r"), "a\r");
-  assert.equal(change("text.strip-trailing-newline", "a"), "a");
-  assert.equal(change("text.crlf-to-lf", "a\r\nb\rc\n\r\r\n"), "a\nb\rc\n\r\n");
-  assert.equal(change("text.strip-bom", "\ufeffa\ufeff"), "a\ufeff");
-  assert.equal(change("text.strip-bom", "a"), "a");
+  for (const [name, before, after] of TEXT_REWRITES) assert.equal(change(name, before), after, `${name} of ${JSON.stringify(before)}`);
 });
 
 test("every name in the vocabulary is a rewrite, and none changes its input", () => {

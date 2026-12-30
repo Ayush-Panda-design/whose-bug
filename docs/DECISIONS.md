@@ -111,6 +111,7 @@ C1 to C13 were named in the review brief. The review found C14 to C32. C33 and C
 | 30 Dec 2026 | 2 | An entry capture is never asked for at the sender | It would only show what was signed | Following the table by the letter |
 | 30 Dec 2026 | 2 | The vault keeps a secret as non-extractable keys, and for `scan` as one number for each 12 characters. Never as text | The scan must find a planted secret, and the text is dropped after `load` | Keeping the text for the scan |
 | 30 Dec 2026 | 2 | During a run, the vault lets waiting messages in every 25 ms | Measured in Chrome: a worker that awaits many crypto calls sees no message until the end, so a scan would wait | Nothing, with a guard that waits up to 5 seconds |
+| 30 Dec 2026 | 2 | The generator's shares, seed and numbers of cases are in `packages/engine/test/generator.ts`, and were committed before the first measurement. V4 repeats the first simulation's question: one change, a third of them by an unlisted part, and one entry capture. Cards there only make claims, so most documented rewrites did not run | The old simulation's code is not in the repository. Choosing shares after seeing results would make them worthless | Changing the shares until V4 passes |
 
 ## 5. Quality gate, 30 December 2026
 
