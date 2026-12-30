@@ -1,4 +1,5 @@
 export * from "./bytes.js";
+export * from "./captures.js";
 export * from "./formats.js";
 export * from "./lossless-json.js";
 export * from "./rewrites.js";
