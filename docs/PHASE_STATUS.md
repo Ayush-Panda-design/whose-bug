@@ -10,7 +10,7 @@ The first file a new session reads. Keep it short, and replace old entries.
 | Branch | `phase-1-live-proof` |
 | Updated | 30 December 2026 |
 | Last passing checks | `npm run verify` (164 tests), `npm run e2e` (45 tests) and `npm run check:local`, in Google Chrome on Windows. On public addresses, `check:live` passes for the main site. The judges' script passes for both sites, without a real model request |
-| Failing | `npm run check:live`, 2 of 12 checks, both because of Netlify's free plan. It adds a script to Gatelane's pages, so files differ from the build and the policy reports violations. `.well-known/` answers 404 there. The card itself arrives. Not checked yet: a real model request (A5) |
+| Failing | `npm run check:live`, 2 of 10 checks, both because of Netlify's free plan. It adds a script to Gatelane's pages, so files differ from the build and the policy reports violations. `.well-known/` answers 404 there. The card itself arrives. Not checked yet: a real model request (A5) |
 | Next action | Owner: keep Gatelane on Netlify or move it to its spare host, Cloudflare Pages. Then `npm run check:live` with a key, then gate IC1 |
 
 ## Phases
