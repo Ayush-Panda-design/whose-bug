@@ -10,8 +10,8 @@ The first file a new session reads. Keep it short, and replace old entries.
 | Branch | `phase-1-live-proof` |
 | Updated | 30 December 2026 |
 | Last passing checks | `npm run verify` (165 tests), `npm run e2e` (46 tests) and `npm run check:local` (each site twice, once with a slow chat), in Google Chrome on Windows. The fixed main site is public: `npm run check:live` passes without a key, and the judges' script passed 10 of 10 repeats there. The version before it failed 2 of 5 |
-| Failing | Nothing. **Not shown yet:** a real model answering the main site. A real model has answered Gatelane, and that report is kept in `docs/conformance/gatelane.txt` |
-| Next action | The owner runs `npm run check:live` with a key. If a real model answers the main site, close gate IC1, merge and tag `phase-1` |
+| Failing | `npm run check:live` **with a key** failed twice on 30 December, after the fix was published. The judges' script says "Nothing failed, but the check couldn't make its one real model request": the free model answered 429 to all 12 tries. So no real model has answered the main site yet. One has answered Gatelane, and that report is in commit `14046d8` |
+| Next action | The owner decides whether gate 1 can pass with that open. Repeat `npm run check:live` with a key at a quieter time, in one terminal only |
 
 ## Phases
 
@@ -58,7 +58,7 @@ Status is **Not started**, **In progress**, **Blocked** or **Passed**. Written c
 - Until the Phase 4 guard exists, a desk's manifest can make the visitor's browser fetch a network file from a third site without asking (B20). The request carries nothing but the visitor's IP address.
 - One desk for each site in a case. A desk that fails for any reason but a refusal or the time limit shows "No card came back". Phase 4 splits that into reasons.
 - Netlify's free plan adds its own script to every page, so it cannot be the main site's spare host. The main site has no tested spare now.
-- The free model was too busy (429) for 4 of 5 real requests on 30 December. Phase 4 should decide what a visitor sees then, and whether another default model is better.
+- The free model was too busy (429) for 16 of 17 real requests on 30 December. The kit's settings panel fills in `google/gemma-4-31b-it:free` for every pasted OpenRouter key, so `model_name` in our network files does not change it (tested). A visitor can type another model in the settings. Phase 4 should say so when the model is busy.
 - Both sites are with one company, Cloudflare. An outage there would take down both.
 - An old copy of Gatelane is still public at `whose-bug-gatelane.netlify.app`. Nothing uses it.
 - The main site's `_headers` works on Cloudflare Pages only. Its spare host needs another version.
