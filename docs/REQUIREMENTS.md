@@ -71,7 +71,7 @@ Each has an owner phase. Do not build on one before it is checked.
 | ID | Assumption | Checked in |
 | --- | --- | --- |
 | A1 | **Settled on 30 December 2026** with `check:live`. Cloudflare Pages and Netlify both send them exactly, and the vault worker's policy arrives on the main site | Again for each new host |
-| A2 | **Settled for Netlify on 30 December 2026:** no redirect, and a card came through. Cloudflare Pages redirects to `/bridge/action-bridge`, and framing after that redirect is not tested yet | Phase 1, with the first desk there |
+| A2 | Hosts serve `bridge/action-bridge.html` without a redirect that breaks framing. **Settled on 30 December 2026** with `check:live`. Cloudflare Pages redirects to `/bridge/action-bridge`, and the bridge still loads in a frame and returns the card. Netlify does not redirect | Again for each new host |
 | A3 | GitHub Pages serves `.well-known` and dot files with `.nojekyll` | Phase 3 |
 | A4 | **Settled on 30 December 2026** for the two hosts and the model service that Phase 1 uses, from their own pages. See the table below. GitHub Pages and the spare hosts are still open | Phase 3 for the rest |
 | A5 | A real model accepts the page's requests. Only scripted mode was run | Phase 1, `check_site.mjs` with a key |

@@ -6,12 +6,12 @@ The first file a new session reads. Keep it short, and replace old entries.
 
 | | |
 | --- | --- |
-| Current phase | 1, both sites are public. Waiting for the owner to choose Gatelane's host |
+| Current phase | 1, both sites are public and pass. Waiting for the owner's model key and gate IC1 |
 | Branch | `phase-1-live-proof` |
 | Updated | 30 December 2026 |
-| Last passing checks | `npm run verify` (164 tests), `npm run e2e` (45 tests) and `npm run check:local`, in Google Chrome on Windows. On public addresses, `check:live` passes for the main site. The judges' script passes for both sites, without a real model request |
-| Failing | `npm run check:live`, 2 of 10 checks, both because of Netlify's free plan. It adds a script to Gatelane's pages, so files differ from the build and the policy reports violations. `.well-known/` answers 404 there. The card itself arrives. Not checked yet: a real model request (A5) |
-| Next action | Owner: keep Gatelane on Netlify or move it to its spare host, Cloudflare Pages. Then `npm run check:live` with a key, then gate IC1 |
+| Last passing checks | `npm run verify` (165 tests), `npm run e2e` (45 tests) and `npm run check:live` (10 checks, no key) on `whose-bug.pages.dev` and `whose-bug-gatelane.pages.dev`, in Google Chrome on Windows |
+| Failing | Nothing. Not checked yet: a real model request (A5) |
+| Next action | Owner: `npm run check:live` with a key (RUNBOOK.md, section 3), then gate IC1 in a private window and on a phone. Then remove the old Gatelane copy on Netlify, if the owner agrees |
 
 ## Phases
 
@@ -58,7 +58,8 @@ Status is **Not started**, **In progress**, **Blocked** or **Passed**. Written c
 - Until the Phase 4 guard exists, a desk's manifest can make the visitor's browser fetch a network file from a third site without asking (B20). The request carries nothing but the visitor's IP address.
 - One desk for each site in a case. A desk that fails for any reason but a refusal or the time limit shows "No card came back". Phase 4 splits that into reasons.
 - Netlify's free plan adds its own script to every page, so it cannot be the main site's spare host. The main site has no tested spare now.
-- Netlify pauses every site on the account when the month's free credits run out. Deploy only tested builds.
+- Both sites are with one company, Cloudflare. An outage there would take down both.
+- An old copy of Gatelane is still public at `whose-bug-gatelane.netlify.app`. Nothing uses it.
 - The main site's `_headers` works on Cloudflare Pages only. Its spare host needs another version.
 - The working folder is in OneDrive, which can lock files in `node_modules`. It has not happened so far.
 

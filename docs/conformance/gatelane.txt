@@ -1,6 +1,6 @@
-2026-12-30T14:52:12.527Z
-https://whose-bug-gatelane.netlify.app
-Repository at 3d0e28f
+2026-12-30T15:02:59.164Z
+https://whose-bug-gatelane.pages.dev
+Repository at 5f8056c
 
 Key: CONFORMANCE_OPENROUTER_API_KEY is not set, so the check skips the real model request to OpenRouter.
 Key: everything else runs, and the result can still PASS, but it won't confirm that a real model accepts the page's requests.
@@ -19,17 +19,17 @@ Page check: the real request's message sent: "Hello. Please reply in one short s
 Page check:   model request 1 from gatelane_agent (1 tool); the check's script answered: its final text.
 Page check: the real request's turn ended: the page showed the answer.
 Page check:   the page sent its request to openrouter.ai, model google/gemma-4-31b-it:free; the check skipped it, since CONFORMANCE_OPENROUTER_API_KEY is not set.
-Conformance check, published files: https://whose-bug-gatelane.netlify.app/
-Read: https://whose-bug-gatelane.netlify.app/agent-manifest.json (200)
-Read: https://whose-bug-gatelane.netlify.app/links.json (200)
-Read: https://whose-bug-gatelane.netlify.app/gatelane_desk.network.json (200)
+Conformance check, published files: https://whose-bug-gatelane.pages.dev/
+Read: https://whose-bug-gatelane.pages.dev/agent-manifest.json (200)
+Read: https://whose-bug-gatelane.pages.dev/links.json (200)
+Read: https://whose-bug-gatelane.pages.dev/gatelane_desk.network.json (200)
 
 PASS    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
-          Found https://whose-bug-gatelane.netlify.app/agent-manifest.json.
+          Found https://whose-bug-gatelane.pages.dev/agent-manifest.json.
 PASS    S2 site.https: The site uses HTTPS (§3.2, §3.3)
           Uses https.
 PASS    M1 manifest.read: agent-manifest.json is a public JSON object (§3.3)
-          https://whose-bug-gatelane.netlify.app/agent-manifest.json is a JSON object.
+          https://whose-bug-gatelane.pages.dev/agent-manifest.json is a JSON object.
 PASS    M2 manifest.cors: Other sites can read agent-manifest.json (CORS) (§3.2, §3.3)
           agent-manifest.json sends Access-Control-Allow-Origin "*".
 PASS    M3 manifest.networks: The manifest lists each network's name, front_man and hocon (§3.3)
@@ -40,9 +40,9 @@ PASS    M4 manifest.router: The manifest names a default or BYOK LLM router (§3
 PASS    M5 manifest.peer_policy: The manifest states a peer policy (§3.3)
           The manifest lists no partner origin, so the reference runtime calls a partner only through a named link: at the address bound to it, or one the visitor enters.
 PASS    L1 links.read: links.json, when published, is public JSON (§3.3)
-          https://whose-bug-gatelane.netlify.app/links.json is public JSON.
+          https://whose-bug-gatelane.pages.dev/links.json is public JSON.
 PASS    N1 network.read: The network file is public (§3.3)
-          https://whose-bug-gatelane.netlify.app/gatelane_desk.network.json (200).
+          https://whose-bug-gatelane.pages.dev/gatelane_desk.network.json (200).
 PASS    N2 network.cors: Other sites can read the network file (CORS) (§3.2, §3.3)
           The network file sends Access-Control-Allow-Origin "*".
 PASS    N3 network.parse: The network file is a JSON or HOCON object (§2, §3.3)
@@ -72,11 +72,11 @@ PASS    F1 files.secrets: No API key in the public files (§4)
 PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
           The reference runtime loads it and starts at the front agent.
 
-Page check: https://whose-bug-gatelane.netlify.app/ (Chrome/159.0.8154.113, the reference layout)
+Page check: https://whose-bug-gatelane.pages.dev/ (Chrome/159.0.8154.113, the generic search)
 PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
           The page made 4 model requests for openrouter.ai with the instructions of gatelane_agent, and it ran the tool the check asked for. The check's script stood in for the model.
-          INFO: The check drove the page with the reference runtime's layout.
-          INFO: The check typed its key in the AI model settings, as a visitor would.
+          INFO: The check drove the page with its generic search.
+          INFO: The check typed its key in the key field its search found, as a visitor would.
 INFO    P2 page.model: A real model accepts the page's request (§3, §6)
           The check skipped the real model request, since CONFORMANCE_OPENROUTER_API_KEY is not set, so it didn't confirm that OpenRouter accepts the page's requests.
 PASS    P3 page.grounded: The agents call a grounded capability (§6)
