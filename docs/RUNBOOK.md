@@ -70,8 +70,8 @@ Host features are assumptions A1 to A4 in [REQUIREMENTS.md](REQUIREMENTS.md#4-no
 1. Choose the address first, and record it in `deploy.config.json`. A desk's card names its own address, and a test holds the two equal. So a changed address needs a new build.
 2. Build from a clean tag: `npm ci && npm run build`.
 3. Upload `dist/<site>/`:
-   - **Cloudflare Pages:** Workers & Pages, create, Pages, upload assets. The project name becomes the address.
-   - **Netlify:** drop the folder on the Projects page, then change the project name. For a later version, drop the folder on the project's Deploys page.
+   - **Cloudflare Pages:** Workers & Pages, Create application, Get started, Drag and drop your files. The project name becomes the address. If the name is taken, Cloudflare may add random characters, so read the address that it shows.
+   - **Netlify:** drop the folder on the Projects page, then change the project name on the project's overview page. **Make the project public:** Project configuration, General, Visitor access, Project visibility. Teams created since 28 July 2026 start new projects as private, and a private desk cannot be read. For a later version, drop the folder on the project's Deploys page.
 4. Run `npm run check:live`. It compares every file and header with the build, tries framing and the vault worker, runs one whole case and the judges' script. It saves the judges' reports in `docs/conformance/`.
 
 **The real model request:** `check:live` makes it when a key is set. Set the key only in your own terminal, and close that terminal afterwards. This asks for it without showing it or saving it in the history:
