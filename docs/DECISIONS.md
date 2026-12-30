@@ -100,6 +100,7 @@ C1 to C13 were named in the review brief. The review found C14 to C32. C33 and C
 | 30 Dec 2026 | 1 | One desk for each site in a case | The runtime's consent names a host, and our reports name an origin, so two desks on one site could not be told apart | Telling them apart by slot name, which the visitor never sees |
 | 30 Dec 2026 | 1 | Header rules never overlap on Netlify, and each narrower rule on Cloudflare Pages first removes the wider one | Their documents: Cloudflare joins the values, and Netlify does not say. A joined policy would forbid framing the bridge | One set of rules for both hosts, which would be wrong on one of them |
 | 30 Dec 2026 | 1 | `check:live` compares every published file with the build | It catches an old or partial upload, and a host that changes files (T15) | Checking headers only |
+| 30 Dec 2026 | 1 | Gatelane moves from Netlify to its own Cloudflare Pages project. Agreed by the owner after the first live run | Netlify's free plan adds its own script to every page, the bridge too, and its upload left out `.well-known/`. REQUIREMENTS.md does not ask for separate hosting. Each project is still its own origin, so consent is still asked | Paying Netlify. Loosening `check:live`, which would hide a changed page |
 
 ## 5. Quality gate, 30 December 2026
 

@@ -1,6 +1,6 @@
 {
   "sites": {
     "main": { "host": "cloudflare-pages", "port": 9100, "address": "https://whose-bug.pages.dev" },
-    "gatelane": { "host": "netlify", "port": 9101, "address": "https://whose-bug-gatelane.netlify.app", "network": "gatelane_desk" }
+    "gatelane": { "host": "cloudflare-pages", "port": 9101, "address": "https://whose-bug-gatelane.pages.dev", "network": "gatelane_desk" }
   }
 }

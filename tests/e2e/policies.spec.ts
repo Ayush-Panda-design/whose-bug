@@ -100,6 +100,7 @@ test("another site cannot frame the main page, and can frame a bridge", async ({
   );
   await page.goto(framing.origin);
   await expect.poll(() => page.frame("page")?.url()).toBe("chrome-error://chromewebdata/");
-  await expect.poll(() => page.frame("bridge")?.url()).toBe(`${DESK}/bridge/action-bridge.html`);
+  // Cloudflare Pages redirects to the short address. A refused frame would show chrome-error.
+  await expect.poll(() => page.frame("bridge")?.url()).toBe(`${DESK}/bridge/action-bridge`);
   await framing.close();
 });

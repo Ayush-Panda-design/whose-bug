@@ -1,7 +1,7 @@
 // Every desk of ours: its card, its documentation page and its headers. A new desk only
 // needs an entry in deploy.config.json to be checked here.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -18,6 +18,11 @@ const textOf = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 
 test("there is at least one desk", () => {
   assert.ok(desks.length > 0);
+});
+
+test("every site on Cloudflare Pages has a 404 page, or missing files would show the start page", () => {
+  const sites = Object.entries(readDeployConfig()).filter(([, { host }]) => host === "cloudflare-pages");
+  for (const [name] of sites) assert.ok(existsSync(path.join(root, "sites", name, "404.html")), name);
 });
 
 for (const [name, { address, host, network }] of desks) {
@@ -40,7 +45,7 @@ for (const [name, { address, host, network }] of desks) {
   });
 
   test(`${name}: says that the vendor is fictional, on every page`, () => {
-    for (const page of ["index.html", "docs.html"]) assert.match(read(name, page), /is a fictional vendor/);
+    for (const page of ["index.html", "docs.html", "404.html"].filter((file) => existsSync(path.join(root, "sites", name, file)))) assert.match(read(name, page), /is a fictional vendor/);
   });
 
   test(`${name}: sends the documented policies, and lets any site read its public files`, () => {

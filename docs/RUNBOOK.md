@@ -57,10 +57,10 @@ The rules allow one person to enter alone, and nothing here waits for anyone els
 
 | Site | Host | Why | Spare |
 | --- | --- | --- | --- |
-| Main | Cloudflare Pages | Custom headers, which this site **must** have | Netlify |
+| Main | Cloudflare Pages | Custom headers, which this site **must** have | **None tested.** Not Netlify's free plan, see below. Choose before the rehearsal on 9 January |
 | Hostwell | Cloudflare Pages, second project | Separate origin | Vercel |
 | Paylark | GitHub Pages | No headers needed for a public desk | Cloudflare Pages |
-| Gatelane | Netlify | Third provider | Cloudflare Pages |
+| Gatelane | Cloudflare Pages, third project | Netlify's free plan adds a script to every page | Vercel |
 | Fourth desk | Cloudflare Pages, separate project | Its own address, unknown to the main site | Netlify |
 
 Host features are assumptions A1 to A4 in [REQUIREMENTS.md](REQUIREMENTS.md#4-not-verified) until Phase 1 checks them. Read each provider's current limits page, note the date, and write the result in `DECISIONS.md`.

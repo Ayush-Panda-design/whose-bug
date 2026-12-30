@@ -22,7 +22,7 @@
       "when": { "setting": "body_logging", "equals": "on" },
       "rewrite": "json.spaced-ascii",
       "source": {
-        "url": "https://whose-bug-gatelane.netlify.app/docs.html#bodies",
+        "url": "https://whose-bug-gatelane.pages.dev/docs.html#bodies",
         "quote": "When body logging is on, JSON bodies are re-encoded before they are forwarded."
       }
     }
