@@ -134,7 +134,7 @@ export function checkAddress(text: string, options: AddressOptions = {}): Addres
   // Read from the text, because URL hides an empty user name and the default port.
   if (authority.includes("@")) return refuse("user-info");
   if (!local) {
-    if (url.port !== "" || authority.replace(/^\[[^\]]*\]/, "").includes(":")) return refuse("port");
+    if (authority.replace(/^\[[^\]]*\]/, "").includes(":")) return refuse("port");
 
     // "localhost." and "10.0.0.1." reach the same place as without the dot.
     const host = url.hostname.replace(/\.+$/, "");
