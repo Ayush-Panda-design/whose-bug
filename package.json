@@ -17,7 +17,7 @@
     "typecheck": "tsc -b",
     "lint": "eslint . --max-warnings 0",
     "test": "npm run build && node --test \"packages/*/build/test/**/*.test.js\" \"scripts/test/**/*.test.mjs\"",
-    "verify": "npm run typecheck && npm run lint && npm test"
+    "verify": "node scripts/verify-vendor.mjs && npm run typecheck && npm run lint && npm test"
   },
   "devDependencies": {
     "@types/node": "24.19.5",

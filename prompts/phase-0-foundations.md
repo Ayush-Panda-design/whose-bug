@@ -55,7 +55,7 @@ Create:
 - `package.json`, `package-lock.json`, `tsconfig.base.json`, `eslint.config.js`, `.gitignore`, `.nvmrc`, `LICENSE` (Apache-2.0)
 - `packages/contracts/src/`: `vocabulary.ts`, `card.ts`, `validate.ts`, `address.ts`, `statement.ts`, `messages.ts`, `index.ts`
 - `packages/contracts/test/` and `packages/contracts/fixtures/valid/`, `fixtures/invalid/`
-- `vendor/agentify-website/`, `vendor/conformance/`, `vendor/UPSTREAM.json`
+- `vendor/skills/agentify-website/`, `vendor/conformance/`, `vendor/UPSTREAM.json`
 - `scripts/build.mjs`, `scripts/verify-vendor.mjs`, `scripts/check-docs.mjs`
 - `.github/workflows/verify.yml`
 

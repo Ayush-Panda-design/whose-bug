@@ -85,6 +85,7 @@ C1 to C13 were named in the review brief. The review found C14 to C32. C33 and C
 | 30 Dec 2026 | 0 | Each package compiles into its own `build/`, not one at the root | A package may only export files inside its own folder, so `@whose-bug/contracts` could not resolve | Relative imports between packages |
 | 30 Dec 2026 | 0 | `.gitattributes` stores text with LF and never converts `vendor/` | Git on Windows would rewrite the vendored files, and every checksum would fail in a clean clone | Asking each person to change their Git settings |
 | 30 Dec 2026 | 0 | `vault/worker.ts` may also import `./scan.js` | The Phase 2 prompt creates `scan.ts` as part of the worker. The table in ARCHITECTURE.md, section 3, does not list it | Leaving Phase 2 to find the lint error |
+| 30 Dec 2026 | 0 | The kit is vendored at `vendor/skills/agentify-website/`, not `vendor/agentify-website/` | `conformance/site_check.mjs` imports `../skills/agentify-website/runtime/remote.js`. With the first path it stops with `ERR_MODULE_NOT_FOUND`. The Phase 0 and Phase 1 prompts are corrected | Patching the official check, which is forbidden |
 
 ## 5. Quality gate, 30 December 2026
 

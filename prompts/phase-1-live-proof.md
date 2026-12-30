@@ -14,7 +14,7 @@ Whose Bug? is a static site that finds out why a webhook signature no longer mat
 4. `docs/ARCHITECTURE.md`, sections 2, 5, 7 and 10
 5. `docs/SECURITY_MODEL.md`, section 4
 6. `docs/API_CONTRACTS.md`, sections 1 and 6
-7. `vendor/agentify-website/SKILL.md`
+7. `vendor/skills/agentify-website/SKILL.md`
 
 These documents are the authority. This prompt says what to do now and does not repeat them. If it disagrees with one, follow the document and tell me. The official specification outranks both.
 
