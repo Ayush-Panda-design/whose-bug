@@ -72,6 +72,7 @@ export const importRules = [
   // scan.ts is the worker's own scanning code, planned in the Phase 2 prompt.
   mayImport(["sites/main/src/vault/worker.ts"], [CONTRACTS, ENGINE, "./scan.js"]),
   mayImport(["sites/main/src/vault/scan.ts", "sites/main/src/vault/client.ts"], [CONTRACTS]),
+  mayImport(["sites/main/test/scan.test.ts"], ["node:assert/strict", "node:test", "../src/vault/scan.js"]),
   mayImport([`${INVESTIGATION}/controller.ts`], ["./", "../vault/client.js"]),
   mayImport(
     ["desks", "consent", "receipts", "statements", "run-log", "report"].map((name) => `${INVESTIGATION}/${name}.ts`),

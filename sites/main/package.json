@@ -6,6 +6,7 @@
   "license": "Apache-2.0",
   "type": "module",
   "dependencies": {
-    "@whose-bug/contracts": "0.0.0"
+    "@whose-bug/contracts": "0.0.0",
+    "@whose-bug/engine": "0.0.0"
   }
 }

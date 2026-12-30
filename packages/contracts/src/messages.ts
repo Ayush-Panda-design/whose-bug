@@ -147,7 +147,7 @@ export type VaultRequest = {
 }[VaultMessageType];
 
 /** Why the worker, or the page's side of it, gave no answer. */
-export const VAULT_CODES = ["unknown-message", "unknown-case", "bad-request", "out-of-range", "vault-failed", "cleared"] as const;
+export const VAULT_CODES = ["unknown-message", "unknown-case", "bad-request", "out-of-range", "vault-failed", "timed-out", "cleared"] as const;
 export type VaultCode = (typeof VAULT_CODES)[number];
 
 /** What the worker posts back, once for each request. */

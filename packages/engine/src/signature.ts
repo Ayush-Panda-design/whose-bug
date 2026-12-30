@@ -102,7 +102,7 @@ export async function importKeys(secrets: readonly string[]): Promise<SigningKey
 const nameOf = (scheme: SchemeName, { secret, encoding }: Pick<SigningKey, "secret" | "encoding">): KeyForm => `${scheme}/secret-${secret}/${encoding}`;
 
 /** Every combination that an oracle made from these would try. */
-export const keyFormsOf = (headers: readonly DeliveryHeader[], keys: readonly SigningKey[]): KeyForm[] =>
+export const keyFormsOf = (headers: readonly Pick<DeliveryHeader, "scheme">[], keys: readonly SigningKey[]): KeyForm[] =>
   headers.flatMap(({ scheme }) => keys.map((key) => nameOf(scheme, key)));
 
 /** How an application checks a delivery when nobody says otherwise: the first secret, in the scheme's own form. */

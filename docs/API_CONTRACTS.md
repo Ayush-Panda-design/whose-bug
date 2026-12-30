@@ -145,9 +145,9 @@ Typed requests with an ID, and one reply each: `{ id, ok: true, value }` or `{ i
 | `run` | Case ID, statements, confirmed settings, `chainComplete`, tolerance, `applicationUses` | `CaseResult` |
 | `window` | Which body, start, length up to 4,096 | Bytes, for the evidence view |
 | `scan` | Outgoing text up to 256 KB | `{ found: boolean }` |
-| `clear` | None | Done. The page then calls `terminate()` |
+| `clear` | None | Done. The page's client calls `terminate()` instead, which does the same at once, even during a run |
 
-An unknown message or case ID is refused. No message returns the secret, the keys or a whole body.
+The codes are `VAULT_CODES` in `packages/contracts/src/messages.ts`. New evidence ends a run on the old evidence. An unknown message or case ID is refused. No message returns the secret, the keys or a whole body.
 
 ## 8. Engine interface
 

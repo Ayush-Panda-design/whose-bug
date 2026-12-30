@@ -22,7 +22,7 @@ test("each kind of page sends its documented policy", async ({ request }) => {
   }
 });
 
-test("the vault worker answers a ping, and cannot use the network", async ({ page }) => {
+test("the vault worker answers, and cannot use the network", async ({ page }) => {
   // Chrome also reports a request that it then blocks, so only finished ones count here. The
   // other site's own log is the stronger evidence.
   const finished: string[] = [];
@@ -39,7 +39,7 @@ test("the vault worker answers a ping, and cannot use the network", async ({ pag
         worker.onmessage = ({ data }: MessageEvent<unknown>) => { resolve(data); };
         worker.postMessage(message);
       });
-    return [await ask({ id: 1, type: "ping" }), await ask({ id: 2, type: "load" })];
+    return [await ask({ id: 1, type: "clear" }), await ask({ id: 2, type: "ping" })];
   });
   expect(await replies).toEqual([{ id: 1, ok: true, value: null }, { id: 2, ok: false, code: "unknown-message" }]);
 

@@ -1,5 +1,6 @@
 // Builds a case the way the vault worker does, so that every test goes through the real oracle.
 import { readFileSync } from "node:fs";
+import { SCHEMES } from "@whose-bug/contracts";
 import type { Behaviour, BehaviourCard, Capture, CaseResult, Fidelity, KeyForm, SettingChoice, Statement } from "@whose-bug/contracts";
 import { createOracle, importKeys, investigate, keyFormsOf, readHeaders } from "@whose-bug/engine";
 import type { CaseInput, Oracle } from "@whose-bug/engine";
@@ -78,7 +79,7 @@ export async function prepare(world: World): Promise<{ input: CaseInput; matches
   const headers = delivery.ok ? delivery.headers : [];
   const input: CaseInput = {
     delivery,
-    keyForms: keyFormsOf(headers.length > 0 ? headers : [{ scheme: "standard-webhooks.v1", id: "", timestamp: "" }], keys),
+    keyForms: keyFormsOf(delivery.ok ? delivery.headers : SCHEMES.map((scheme) => ({ scheme })), keys),
     applicationUses: world.applicationUses,
     toleranceSeconds: world.toleranceSeconds,
     received: toBytes(world.received),

@@ -109,6 +109,8 @@ C1 to C13 were named in the review brief. The review found C14 to C32. C33 and C
 | 30 Dec 2026 | 2 | Recovery also starts from the sender's copy when that copy is not signed itself | A delivery log often shows JSON tidied. The same 64 candidates, two steps and HMAC check apply | Asking for a copy that the visitor already gave |
 | 30 Dec 2026 | 2 | Two reason codes beyond the rules' own words: `setting-not-confirmed` and `fits-only-after-the-change` | Ambiguous must always give its reason, and both cases had none | Leaving the reason out |
 | 30 Dec 2026 | 2 | An entry capture is never asked for at the sender | It would only show what was signed | Following the table by the letter |
+| 30 Dec 2026 | 2 | The vault keeps a secret as non-extractable keys, and for `scan` as one number for each 12 characters. Never as text | The scan must find a planted secret, and the text is dropped after `load` | Keeping the text for the scan |
+| 30 Dec 2026 | 2 | During a run, the vault lets waiting messages in every 25 ms | Measured in Chrome: a worker that awaits many crypto calls sees no message until the end, so a scan would wait | Nothing, with a guard that waits up to 5 seconds |
 
 ## 5. Quality gate, 30 December 2026
 

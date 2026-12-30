@@ -129,12 +129,12 @@ async function checkWorker(browser) {
           globalThis.probe = worker;
           worker.onmessage = ({ data }) => resolve(data);
           worker.onerror = () => reject(new Error("The worker did not start"));
-          worker.postMessage({ id: 1, type: "ping" });
+          worker.postMessage({ id: 1, type: "clear" });
         }),
     );
     const worker = await started;
     const tried = await worker.evaluate((address) => fetch(address).then(() => "reached", () => "refused"), `${main.address}/links.json`);
-    return [...(reply.ok === true ? [] : ["The worker did not answer the ping"]), ...(tried === "refused" ? [] : ["The worker reached the network"])];
+    return [...(reply.ok === true ? [] : ["The worker did not answer"]), ...(tried === "refused" ? [] : ["The worker reached the network"])];
   } finally {
     await page.close();
   }

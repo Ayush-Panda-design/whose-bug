@@ -51,7 +51,7 @@ One owner per responsibility. Lint rules enforce the import column.
 | --- | --- | --- | --- |
 | `packages/contracts` | Vocabulary, card types, validator, address rules, action and message types | Nothing | 0 |
 | `packages/engine` | Signatures, lossless JSON, rewrites, recovery, verdicts | `contracts` | 2 |
-| `sites/main/src/vault/worker.ts` | Evidence, imported keys, running the engine, scanning text for evidence. A policy probe in Phase 1 | `contracts`, `engine` | 1, 2 |
+| `sites/main/src/vault/worker.ts` | Evidence, imported keys, running the engine, scanning text for evidence | `contracts`, `engine` | 1, 2 |
 | `sites/main/src/vault/client.ts` | Typed messages to the worker. The only way in | `contracts` | 2 |
 | `sites/main/src/investigation/controller.ts` | Case state, time limits, stopping. In Phase 1, only asking the desks | Modules in this folder, `vault/client` | 1, 4 |
 | `…/investigation/desks.ts` | Desk addresses, slots, link clean-up, and removing a desk's MCP, REST and coded tools | `contracts` | 1 |
