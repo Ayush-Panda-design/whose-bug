@@ -6,12 +6,12 @@ The first file a new session reads. Keep it short, and replace old entries.
 
 | | |
 | --- | --- |
-| Current phase | 1, a fix to the main site waits to be published |
+| Current phase | 1, waiting for one real model answer on the main site |
 | Branch | `phase-1-live-proof` |
 | Updated | 30 December 2026 |
-| Last passing checks | `npm run verify` (165 tests), `npm run e2e` (46 tests) and `npm run check:local` (each site twice, once with a slow chat), in Google Chrome on Windows. `npm run check:live` with a key ended in PASS for both sites, and a real model answered Gatelane |
-| Failing | The **published** main site fails the judges' script on some runs: 2 of 5 in one test. A chat message could be typed into the desk address box while the chat was still loading. Fixed here, not published yet. No real model has answered the main site: two requests got 429, and the third met this fault |
-| Next action | Publish the fixed `dist/main`, run `npm run check:live` several times, then once with a key. Then gate IC1 |
+| Last passing checks | `npm run verify` (165 tests), `npm run e2e` (46 tests) and `npm run check:local` (each site twice, once with a slow chat), in Google Chrome on Windows. The fixed main site is public: `npm run check:live` passes without a key, and the judges' script passed 10 of 10 repeats there. The version before it failed 2 of 5 |
+| Failing | Nothing. **Not shown yet:** a real model answering the main site. A real model has answered Gatelane, and that report is kept in `docs/conformance/gatelane.txt` |
+| Next action | The owner runs `npm run check:live` with a key. If a real model answers the main site, close gate IC1, merge and tag `phase-1` |
 
 ## Phases
 
@@ -45,7 +45,7 @@ Status is **Not started**, **In progress**, **Blocked** or **Passed**. Written c
 - [x] Create the GitHub repository: `Ayush-Panda-design/whose-bug`, private for now
 - [ ] Create three hosting accounts, with two-factor sign-in there and on GitHub. Cloudflare and Netlify exist. Two-factor sign-in is not confirmed
 - [x] Install Google Chrome
-- [ ] Create a free OpenRouter key, for `check:live` in your own terminal only
+- [x] Create a free OpenRouter key, for `check:live` in your own terminal only
 - [ ] Make the repository public before submitting
 - [ ] Optional: ask up to five people to try a sample for five minutes on 9 January
 - [ ] Optional: offer the kit to another entrant. Nothing waits for this
