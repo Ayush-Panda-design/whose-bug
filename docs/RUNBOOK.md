@@ -88,6 +88,8 @@ $env:CONFORMANCE_OPENROUTER_API_KEY = [Net.NetworkCredential]::new('', (Read-Hos
 - GitHub Pages needs `.nojekyll` for `.well-known`.
 - A host that shortens `.html` addresses may redirect the bridge page. `check:live` loads it in a frame. If it fails on Netlify, switch off Pretty URLs in the project's settings.
 - Cloudflare Pages joins a header that two matching rules set, with a comma. So a narrower rule in `_headers` first removes the page policy with `! Content-Security-Policy`. Netlify does not say what it does, so there no two rules may match one path. The build checks both.
+- **Netlify's free plan changes our pages.** Seen on 30 December 2026: it adds a comment and its own script (`/.netlify/scripts/hud`) to every HTML page, the bridge page too. Only a paid plan removes the badge that it belongs to. `script-src 'self'` lets that script run, because it comes from the same address. So Netlify's free plan must not be the main site's spare host.
+- A drag-and-drop upload to Netlify left out `.well-known/`.
 - Netlify does not read `!`. The main site's `_headers` must be rewritten before Netlify can be its spare host. Do this in the rehearsal on 9 January.
 - Netlify counts production deploys against free credits. Deploy only tested builds.
 - If the main site's host drops the worker's policy header, the vault promise is false. `check:live` must fail in that case.

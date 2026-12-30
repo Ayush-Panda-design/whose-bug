@@ -6,12 +6,12 @@ The first file a new session reads. Keep it short, and replace old entries.
 
 | | |
 | --- | --- |
-| Current phase | 1, waiting for the owner to publish the two sites |
+| Current phase | 1, both sites are public. Waiting for the owner to choose Gatelane's host |
 | Branch | `phase-1-live-proof` |
 | Updated | 30 December 2026 |
-| Last passing checks | `npm run verify` (164 tests), `npm run e2e` (45 tests) and `npm run check:local`, in Google Chrome on Windows. `check:live` passes against local copies only |
-| Failing | Nothing. Not checked yet: everything on public addresses, and a real model request (A1, A2, A5) |
-| Next action | Publish `dist/main` and `dist/gatelane` (RUNBOOK.md, section 3), then `npm run check:live`, then gate IC1 |
+| Last passing checks | `npm run verify` (164 tests), `npm run e2e` (45 tests) and `npm run check:local`, in Google Chrome on Windows. On public addresses, `check:live` passes for the main site. The judges' script passes for both sites, without a real model request |
+| Failing | `npm run check:live`, 2 of 12 checks, both because of Netlify's free plan. It adds a script to Gatelane's pages, so files differ from the build and the policy reports violations. `.well-known/` answers 404 there. The card itself arrives. Not checked yet: a real model request (A5) |
+| Next action | Owner: keep Gatelane on Netlify or move it to its spare host, Cloudflare Pages. Then `npm run check:live` with a key, then gate IC1 |
 
 ## Phases
 
@@ -43,7 +43,7 @@ Status is **Not started**, **In progress**, **Blocked** or **Passed**. Written c
 
 - [ ] Register on Devpost as an individual
 - [x] Create the GitHub repository: `Ayush-Panda-design/whose-bug`, private for now
-- [ ] Create three hosting accounts, with two-factor sign-in there and on GitHub. Phase 1 needs Cloudflare and Netlify
+- [ ] Create three hosting accounts, with two-factor sign-in there and on GitHub. Cloudflare and Netlify exist. Two-factor sign-in is not confirmed
 - [x] Install Google Chrome
 - [ ] Create a free OpenRouter key, for `check:live` in your own terminal only
 - [ ] Make the repository public before submitting
@@ -57,6 +57,7 @@ Status is **Not started**, **In progress**, **Blocked** or **Passed**. Written c
 - The official check's guide says that Windows is untested. It ran here without trouble in Phase 1.
 - Until the Phase 4 guard exists, a desk's manifest can make the visitor's browser fetch a network file from a third site without asking (B20). The request carries nothing but the visitor's IP address.
 - One desk for each site in a case. A desk that fails for any reason but a refusal or the time limit shows "No card came back". Phase 4 splits that into reasons.
+- Netlify's free plan adds its own script to every page, so it cannot be the main site's spare host. The main site has no tested spare now.
 - Netlify pauses every site on the account when the month's free credits run out. Deploy only tested builds.
 - The main site's `_headers` works on Cloudflare Pages only. Its spare host needs another version.
 - The working folder is in OneDrive, which can lock files in `node_modules`. It has not happened so far.
