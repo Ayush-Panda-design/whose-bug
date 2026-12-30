@@ -98,6 +98,8 @@ C1 to C13 were named in the review brief. The review found C14 to C32. C33 and C
 | 30 Dec 2026 | 1 | Default model service: OpenRouter with `google/gemma-4-31b-it:free`. Three kit warnings are expected: link slots, open peer policy, no `cruse` block | Free without a card, and the kit's own choice for it. The three are design choices | Hosted Otari, the kit's default |
 | 30 Dec 2026 | 1 | `controller.ts` and `case-facts.ts` start in Phase 1, with only what asking a desk needs | The case needs one owner for its time limit and clean-up now, and these are the owners in ARCHITECTURE.md | The same code in `site.ts`, moved later |
 | 30 Dec 2026 | 1 | One desk for each site in a case | The runtime's consent names a host, and our reports name an origin, so two desks on one site could not be told apart | Telling them apart by slot name, which the visitor never sees |
+| 30 Dec 2026 | 1 | Header rules never overlap on Netlify, and each narrower rule on Cloudflare Pages first removes the wider one | Their documents: Cloudflare joins the values, and Netlify does not say. A joined policy would forbid framing the bridge | One set of rules for both hosts, which would be wrong on one of them |
+| 30 Dec 2026 | 1 | `check:live` compares every published file with the build | It catches an old or partial upload, and a host that changes files (T15) | Checking headers only |
 
 ## 5. Quality gate, 30 December 2026
 

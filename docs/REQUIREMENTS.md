@@ -73,9 +73,17 @@ Each has an owner phase. Do not build on one before it is checked.
 | A1 | The chosen hosts send the headers in `_headers`, including on the worker script | Phase 1 |
 | A2 | Hosts serve `bridge/action-bridge.html` without a redirect that breaks framing | Phase 1 |
 | A3 | GitHub Pages serves `.well-known` and dot files with `.nojekyll` | Phase 3 |
-| A4 | Free limits of each host and model service. Our figures came from search extracts | Phase 1, on each provider's page |
+| A4 | **Settled on 30 December 2026** for the two hosts and the model service that Phase 1 uses, from their own pages. See the table below. GitHub Pages and the spare hosts are still open | Phase 3 for the rest |
 | A5 | A real model accepts the page's requests. Only scripted mode was run | Phase 1, `check_site.mjs` with a key |
 | A6 | Removing a tool from a nested agent works as it does for the front agent | Phase 4 |
 | A7 | Judges try the site without a key | Assumed. No-key mode is the default either way |
 | A8 | The kit does not change before 11 January | Phase 7, refresh check on 9 January |
 | A9 | The design works in Firefox and Safari. Only Chrome was tested | Phase 5, smoke test |
+
+### Free limits, read on 30 December 2026
+
+| Service | Limit | What it means for us |
+| --- | --- | --- |
+| Cloudflare Pages | 500 builds a month, 20,000 files, 25 MiB for each file. Up to 1,000 files by drag and drop. 100 header rules, 2,000 characters for each line | Far above what we need. A project made by drag and drop cannot switch to Git later |
+| Netlify | 300 credits a month: 15 for each production deploy, 20 for each GB, 2 for each 10,000 requests. **At zero, every site on the account is paused** | At most a few deploys. Deploy only a build that passed |
+| OpenRouter, free models | 20 requests a minute, and 50 a day without bought credits | Enough for a visitor's few questions. Not for repeated checks |

@@ -1,6 +1,6 @@
 # Security model
 
-This file owns the data policy, threats and controls. "Enforced by" names the mechanism. "Tested by" names the test. **A control without both is a plan, not a property.** As of version 2, nothing here is implemented. Items marked † were tried in a throwaway build on 30 December 2026.
+This file owns the data policy, threats and controls. "Enforced by" names the mechanism. "Tested by" names the test. **A control without both is a plan, not a property.** Phase 1 implements consent, T5, T6, T8, T9, T11, T18 and T19 as far as asking a desk needs them, and the policies in section 4. The vault, the guard, the engine and the statement gate do not exist yet. Items marked † were tried in a throwaway build on 30 December 2026.
 
 ## 1. Data policy
 

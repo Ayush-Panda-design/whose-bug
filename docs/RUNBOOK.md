@@ -67,17 +67,28 @@ Host features are assumptions A1 to A4 in [REQUIREMENTS.md](REQUIREMENTS.md#4-no
 
 **For each site**
 
-1. Build from a clean tag: `npm ci && npm run build`.
-2. Upload `dist/<site>/`.
-3. Record the address in `deploy.config.json`.
-4. Run `npm run check:live`. It checks the headers, manifest, network, bridge and the judges' script.
-5. Save the report in `docs/conformance/`.
+1. Choose the address first, and record it in `deploy.config.json`. A desk's card names its own address, and a test holds the two equal. So a changed address needs a new build.
+2. Build from a clean tag: `npm ci && npm run build`.
+3. Upload `dist/<site>/`:
+   - **Cloudflare Pages:** Workers & Pages, create, Pages, upload assets. The project name becomes the address.
+   - **Netlify:** drop the folder on the Projects page, then change the project name. For a later version, drop the folder on the project's Deploys page.
+4. Run `npm run check:live`. It compares every file and header with the build, tries framing and the vault worker, runs one whole case and the judges' script. It saves the judges' reports in `docs/conformance/`.
+
+**The real model request:** `check:live` makes it when a key is set. Set the key only in your own terminal, and close that terminal afterwards. This asks for it without showing it or saving it in the history:
+
+```powershell
+$env:CONFORMANCE_OPENROUTER_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'OpenRouter key' -AsSecureString)).Password; npm run check:live
+```
+
+**Try the checks before a deployment:** `npm run check:local` runs the judges' script on local copies. `node scripts/check-live.mjs --local` runs everything that `check:live` does.
 
 **Known traps**
 
 - Two GitHub Pages project sites in one account share an origin, so consent would be skipped. Host only one desk per account there.
 - GitHub Pages needs `.nojekyll` for `.well-known`.
-- A host that shortens `.html` addresses may redirect the bridge page. Load it in a frame and check.
+- A host that shortens `.html` addresses may redirect the bridge page. `check:live` loads it in a frame. If it fails on Netlify, switch off Pretty URLs in the project's settings.
+- Cloudflare Pages joins a header that two matching rules set, with a comma. So a narrower rule in `_headers` first removes the page policy with `! Content-Security-Policy`. Netlify does not say what it does, so there no two rules may match one path. The build checks both.
+- Netlify does not read `!`. The main site's `_headers` must be rewritten before Netlify can be its spare host. Do this in the rehearsal on 9 January.
 - Netlify counts production deploys against free credits. Deploy only tested builds.
 - If the main site's host drops the worker's policy header, the vault promise is false. `check:live` must fail in that case.
 
